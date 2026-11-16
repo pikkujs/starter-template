@@ -38,7 +38,7 @@
     "sqlite-vec": "^0.1.9"
   },
   "devDependencies": {
-    "@pikku/cli": "0.12.208",
+    "@pikku/cli": "0.12.211",
     "@types/node": "^26.6.6",
     "oxfmt": "^0.77.0",
     "oxlint": "^1.92.0",
