@@ -36,6 +36,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@sdk/api': fileURLToPath(
+        new URL('../../packages/functions/.pikku/sdk/api/exposed', import.meta.url)
+      ),
     },
   },
   server: {
@@ -63,7 +66,7 @@ export default defineConfig({
         ws: true,
       },
       // File content: the pikku dev server serves uploads (PUT) and assets (GET)
-      // AT these prefixes (pikku.config.json content.uploadUrlPrefix/assetUrlPrefix),
+      // AT these prefixes (backends.api.content.uploadUrlPrefix/assetUrlPrefix in packages/functions/pikku.config.json),
       // so proxy them through WITHOUT a rewrite. `/content` (not `/assets`) avoids
       // colliding with Vite/TanStack's own built asset paths. In the sandbox Caddy
       // handles these before Vite, so this proxy only fires in local dev.

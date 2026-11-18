@@ -55,7 +55,7 @@ for (const line of envFile.split('\n')) {
 // dies with `ERR_UNKNOWN_BUILTIN_MODULE: No such built-in module: node:sqlite`.
 // `--bun` ignores the shebang and runs it on bun, which has that module.
 const spawnApi = () =>
-  spawn('bunx', ['--bun', 'pikku', 'dev'], { cwd: root, env, stdio: 'inherit' })
+  spawn('bunx', ['--bun', 'pikku', 'dev'], { cwd: resolve(root, 'packages/functions'), env, stdio: 'inherit' })
 const spawnFrontend = () =>
   spawn('bun', ['run', '--filter', '@project/app', 'dev'], {
     cwd: root,

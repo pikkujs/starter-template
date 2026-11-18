@@ -14,7 +14,7 @@
 
 Run these and fix every failure; they are the rules, there is no other rulebook.
 
-- `pikku all`, then `bun run tsc` in `apps/app`. Fix every error; never say the checks pass while `tsc` fails.
+- `pikku all` (from `packages/functions`, where `pikku.config.json` lives), then `bun run tsc` in `apps/app`. Fix every error; never say the checks pass while `tsc` fails.
 - `bun run lint` in `apps/app` (shadcn rules, and `react/jsx-no-literals` for strings that skipped `m.*()`).
 - `pikku i18n list`: no locale is missing a key or has anything left to translate (`pikku i18n sync` adds missing keys).
 - `pikku validate`.
@@ -22,7 +22,7 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 ## First run
 
 `bun install` (the `bunfig.toml` pins the hoisted linker; the isolated one installs two copies of vite and every
-page 404s silently), then `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
+page 404s silently), then, from `packages/functions`, `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev` from the root.
 Dev needs a restart after adding a function.
 
 ## Routing
@@ -41,7 +41,7 @@ shows in the desktop sidebar (`NavList`) and in the phone's bottom bar (`MobileT
 ## Virtual users
 
 `packages/functions/src/virtual-users.ts` declares the people. Replace the shipped `visitor` placeholder in four edits:
-the `defineVirtualUsers` call, `pikku.config.json` (`scenarios` virtual users), and the two shipped scenarios
+the `defineVirtualUsers` call, `packages/functions/pikku.config.json` (`scenarios` virtual users), and the two shipped scenarios
 (`test/scenarios/every-page-loads`, `signed-in-virtual-user-reaches-the-app`), which name `virtualUsers.visitor` literally
 (`sed -i '' 's/virtual-users.visitor/virtual-users.<id>/g' packages/functions/test/scenarios/*.ts`).
 
