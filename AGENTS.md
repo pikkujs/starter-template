@@ -1,6 +1,6 @@
 # Frontend rules
 
-- UI is Tailwind v4 over shadcn components in `apps/app/src/components/ui`. Use the component for the job;
+- UI is Tailwind v4 over shadcn components in `packages/blocks/src/ui`. Use the component for the job;
   add a missing one from `apps/app` with `npx shadcn@latest add <name>`, then make it lint-clean (strings through `m.*()`, flow-relative classes).
 - Every colour, radius and font comes from `packages/theme/theme.css` tokens. Change the look with
   the preset files in `packages/theme/themes` (they name the Google Fonts to load), never by editing `theme.css` or adding literals.
@@ -8,7 +8,6 @@
   instead; do not add disable comments.
 - User-visible strings go through `m.*()` from `@/i18n/messages`; `react/jsx-no-literals` enforces it.
 - Layout classes are flow-relative (`ms-*`, `pe-*`, `start-*`, `text-start`) so RTL works.
-- Dates are formatted with dayjs before rendering.
 
 ## Checks before you stop
 
@@ -23,6 +22,8 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 
 `bun install` (the `bunfig.toml` pins the hoisted linker; the isolated one installs two copies of vite and every
 page 404s silently), then `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
+The template ships no migrations: commit the `db/sqlite` files `db generate` writes. After code starts using a new
+service, run it again, since it only writes tables for the services the project reaches.
 Dev needs a restart after adding a function.
 
 ## Routing
@@ -40,7 +41,7 @@ shows in the desktop sidebar (`NavList`) and in the phone's bottom bar (`MobileT
 
 ## Virtual users
 
-`packages/functions/src/virtual-users.ts` declares the people. Replace the shipped `visitor` placeholder in four edits:
+`packages/functions/src/definitions/virtual-users.ts` declares the people. Replace the shipped `visitor` placeholder in four edits:
 the `defineVirtualUsers` call, `pikku.config.json` (`scenarios` virtual users), and the two shipped scenarios
 (`test/scenarios/every-page-loads`, `signed-in-virtual-user-reaches-the-app`), which name `virtualUsers.visitor` literally
 (`sed -i '' 's/virtual-users.visitor/virtual-users.<id>/g' packages/functions/test/scenarios/*.ts`).

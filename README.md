@@ -1,17 +1,16 @@
 # starter-template
 
-The Tailwind v4 + shadcn/ui Pikku Studio Cloud starter, self-contained: backend (`packages/functions`, `functions-sdk`, `db`,
-`emails`, `knowledge`), `apps/app` (TanStack Start) and `packages/theme` (`themes/<id>.json`, `active.json`,
+The Tailwind v4 + shadcn/ui Pikku Studio Cloud starter, self-contained: `pikku.config.json`, `db`, `emails` and `knowledge` at the root, the backend in `packages/functions`, `apps/app` (TanStack Start) and `packages/theme` (`themes/<id>.json`, `active.json`,
 generated `theme.css`). `bunfig.toml` pins bun's hoisted linker; see AGENTS.md for first run.
 
 ## The loop
 
 ```bash
 # edit packages/theme/themes/<id>.json and active.json; theme.css is generated from them
-npx shadcn@latest add dialog                       # from apps/app; copies into src/components/ui
+npx shadcn@latest add dialog                       # from apps/app; lands in packages/blocks/src/ui
 bun run lint                                        # @shadcn/lint + react/jsx-no-literals
 ```
 
-UI is `src/components/ui/*` (shadcn, yours to edit) styled by tokens in `theme.css`. Colours the theme has no
-field for go in `src/styles/domain.css`. Components with stories are visible in the studio Library view;
-bespoke app components belong in `packages/components`.
+UI is `packages/blocks/src/ui/*` (shadcn, `@project/blocks`, yours to edit) styled by tokens in `theme.css`. Colours the theme has no
+field for go in a stylesheet you add and import from `src/styles/globals.css`. Components with stories are visible in the studio Library view;
+bespoke app components stay in `apps/app/src/components`.

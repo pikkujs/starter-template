@@ -2,6 +2,7 @@
   "name": "@project/root",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*",
@@ -9,9 +10,9 @@
     "!apps/_app_template_"
   ],
   "scripts": {
-    "prebuild": "cd packages/functions && bunx --bun pikku all",
+    "prebuild": "bunx --bun pikku all",
     "build": "bun run --filter '*' --if-present build",
-    "dev": "bun scripts/dev.mjs",
+    "dev": "bunx --bun pikku dev",
     "tsc": "bun run --filter '*' tsc",
     "test": "bunx --bun pikku scenario run ci --spawn --flows sessionHealthScenario",
     "lint": "oxlint apps packages",
@@ -19,48 +20,22 @@
     "format:check": "oxfmt --check apps packages"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^4.0.81",
-    "@ai-sdk/openai-compatible": "^3.0.59",
-    "@pikku/addon-admin": "^0.12.15",
-    "@pikku/addon-console": "^0.12.65",
-    "@pikku/ai-vercel": "^0.12.16",
-    "@pikku/assistant-ui": "^0.12.14",
-    "@pikku/better-auth": "^0.12.59",
-    "@pikku/bun-server": "^0.12.15",
-    "@pikku/cloudflare": "^0.12.31",
-    "@pikku/core": "0.12.152",
-    "@pikku/fetch": "0.12.14",
-    "@pikku/kysely": "0.13.41",
-    "@pikku/kysely-bun-sqlite": "^0.12.11",
-    "@pikku/kysely-node-sqlite": "^0.12.10",
-    "@pikku/kysely-sqlite": "^0.12.18",
-    "@pikku/react": "^0.12.17",
-    "@pikku/schedule": "^0.12.11",
-    "@pikku/schema-cfworker": "^0.12.9",
-    "ai": "^7.0.122",
-    "sqlite-vec": "^0.1.9"
+    "@pikku/bun-server": "^0.12.18",
+    "@pikku/core": "0.12.163",
+    "@pikku/fetch": "0.12.16",
+    "@pikku/kysely": "0.13.47",
+    "@pikku/kysely-bun-sqlite": "^0.12.12",
+    "@pikku/kysely-sqlite": "^0.12.19",
+    "@pikku/schedule": "^0.12.13"
   },
   "devDependencies": {
-    "@pikku/cli": "0.12.206",
-    "@pikku/deploy-standalone": "^0.12.30",
-    "@types/node": "^24",
-    "oxfmt": "^0.53.0",
-    "oxlint": "^1.78.0",
-    "oxlint-tsgolint": "^7.0.2003",
-    "typescript": "^6.0.3"
+    "@pikku/cli": "0.12.218",
+    "@pikku/deploy-standalone": "^0.12.33",
+    "@types/node": "^26.6.6",
+    "oxfmt": "^0.77.0",
+    "oxlint": "^1.92.0",
+    "oxlint-tsgolint": "^7.0.2006",
+    "typescript": "^7.0.2"
   },
-  "overrides": {
-    "@pikku/cli": "0.12.206",
-    "@pikku/core": "0.12.152",
-    "@pikku/deploy": "0.12.19",
-    "@pikku/fetch": "0.12.14",
-    "@pikku/knowledge": "0.12.22",
-    "@pikku/kysely": "0.13.41",
-    "@pikku/ws": "0.12.11",
-    "tinypool": "2.2.0",
-    "undici": "7.30.2",
-    "zod": "^4.6.7",
-    "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.1"
+  "packageManager": "bun@1.4.2"
 }
