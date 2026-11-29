@@ -1,7 +1,7 @@
 import { Outlet } from '@tanstack/react-router'
 import { m } from '@/i18n/messages'
-import { signOut } from '@/lib/auth'
-import { Button } from '@/components/ui/button'
+import { signOut } from '@/pikku/auth.gen'
+import { Button } from '@project/blocks/ui/button'
 import { MobileTabBar, NavList, useNavItems } from './layout/nav'
 
 export function AppShell() {
@@ -14,11 +14,11 @@ export function AppShell() {
         <Button
           variant="ghost"
           className="mt-auto justify-start"
-          onClick={() =>
+          onClick={() => {
             void signOut().finally(() => {
               window.location.href = '/app/auth/login'
             })
-          }
+          }}
         >
           {m.app_shell__sign_out()}
         </Button>
