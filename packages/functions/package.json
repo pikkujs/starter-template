@@ -9,10 +9,10 @@
     "db:types": "pikku db types"
   },
   "dependencies": {
-    "@pikku/addon-admin": "^0.12.19",
+    "@pikku/addon-admin": "^0.12.20",
     "@pikku/better-auth": "0.12.66",
-    "@pikku/cloudflare": "^0.12.34",
-    "@pikku/core": "0.12.162",
+    "@pikku/cloudflare": "^0.12.36",
+    "@pikku/core": "0.12.163",
     "@pikku/kysely": "0.13.47",
     "@pikku/kysely-sqlite": "^0.12.19",
     "@pikku/schema-cfworker": "^0.12.9",
