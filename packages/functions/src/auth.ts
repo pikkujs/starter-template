@@ -27,7 +27,7 @@ import { virtualUserList } from '#pikku/scenarios/pikku-virtual-users.gen.js'
 // sendResetPassword/verification emails. It runs lazily after all services exist,
 // so never re-construct a service here or reach for a dynamic import.
 export const auth = pikkuBetterAuth(
-  async ({ kysely, secrets, variables, emailService, logger }) => {
+  async ({ kysely, secrets, variables, emailService, logger, scopeService }) => {
     // `.reveal()` at the sink, not earlier: getSecret hands back a nominal
     // SecretValue that no concretely-typed parameter accepts, so every disclosure
     // is one greppable call. Better Auth wants the raw string, and this is where
@@ -146,6 +146,8 @@ export const auth = pikkuBetterAuth(
         pikkuVirtualUser({
           verifyKey: VIRTUAL_USER_VERIFY_KEY,
           allowSignIn: ALLOW_VIRTUAL_USER_SIGN_IN,
+          // Under `pikku dev` each virtual user sign-in also grants the roles it declares; without it they sign in with none.
+          scopeService,
           virtualUserSignIn: {
             virtualUsers: virtualUserList,
           },
