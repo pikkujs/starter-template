@@ -11,6 +11,7 @@ import {
   KyselyFeatureFlagStore,
   KyselyVirtualUserRunStore,
   KyselyVirtualUserScheduleStore,
+  type KyselyPikkuDB,
 } from '@pikku/kysely'
 import { pikkuServices, pikkuWireServices } from '#pikku/setup'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
@@ -43,6 +44,8 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
     throw new Error('kysely service was not injected by the runtime (pikku dev / cloud)')
   }
   const kysely: Kysely<DB> = existingServices.kysely
+  // Pikku's own stores read their tables from the same database, typed by Pikku rather than by this app.
+  const pikkuKysely = kysely as unknown as Kysely<KyselyPikkuDB>
 
   // Per-user credential store (wire.getCredential) — needed by addons imported
   // with --auth per-user/delegated. A deployed stage injects it: credentials are
@@ -54,13 +57,13 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // wire services; wire your own `credentialService` here if you need one.
   const credentialService = existingServices?.credentialService
 
-  const featureFlags = existingServices?.featureFlags ?? new KyselyFeatureFlagStore(kysely as any)
+  const featureFlags = existingServices?.featureFlags ?? new KyselyFeatureFlagStore(pikkuKysely)
   declareFlagsTo(featureFlags)
 
   const virtualUserRunStore =
-    existingServices?.virtualUserRunStore ?? new KyselyVirtualUserRunStore(kysely as any)
+    existingServices?.virtualUserRunStore ?? new KyselyVirtualUserRunStore(pikkuKysely)
   const virtualUserScheduleStore =
-    existingServices?.virtualUserScheduleStore ?? new KyselyVirtualUserScheduleStore(kysely as any)
+    existingServices?.virtualUserScheduleStore ?? new KyselyVirtualUserScheduleStore(pikkuKysely)
 
   return {
     ...(existingServices ?? {}),

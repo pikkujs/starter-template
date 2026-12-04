@@ -1,9 +1,10 @@
+import type { Kysely } from 'kysely'
 import {
   VIRTUAL_USER_SIGN_IN_OPT_IN_ENV,
   provisionVirtualUsers,
   resolveVirtualUserSignIn,
 } from '@pikku/better-auth'
-import { KyselyScopeService } from '@pikku/kysely'
+import { KyselyScopeService, type KyselyPikkuDB } from '@pikku/kysely'
 import { pikkuServerLifecycle } from '#pikku/setup'
 import {
   virtualUserConfigs,
@@ -22,7 +23,8 @@ export const lifecycle = pikkuServerLifecycle({
     const { created, skipped } = await provisionVirtualUsers(
       {
         auth,
-        scopeService: scopeService ?? new KyselyScopeService(kysely as any),
+        scopeService:
+          scopeService ?? new KyselyScopeService(kysely as unknown as Kysely<KyselyPikkuDB>),
         logger,
       },
       {

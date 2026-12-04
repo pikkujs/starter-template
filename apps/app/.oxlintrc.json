@@ -1,8 +1,11 @@
 {
-  "plugins": ["react", "typescript", "react-hooks"],
+  "plugins": ["react", "typescript", "react-hooks", "unicorn"],
   "jsPlugins": ["@shadcn/lint"],
   "ignorePatterns": ["src/paraglide", "src/routeTree.gen.ts", "dist"],
   "rules": {
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
     "react/jsx-no-literals": [
       "error",
       {

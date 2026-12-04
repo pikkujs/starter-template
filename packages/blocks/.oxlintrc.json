@@ -1,7 +1,10 @@
 {
-  "plugins": ["react", "typescript"],
+  "plugins": ["react", "typescript", "unicorn"],
   "jsPlugins": ["@shadcn/lint"],
   "rules": {
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
     "react/jsx-no-literals": [
       "error",
       {
