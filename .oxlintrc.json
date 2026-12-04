@@ -4,13 +4,17 @@
     "typescript",
     "react",
     "react-hooks",
-    "node"
+    "node",
+    "unicorn"
   ],
   "env": {
     "browser": true,
     "es2022": true
   },
   "rules": {
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error",
     "no-empty": "error",

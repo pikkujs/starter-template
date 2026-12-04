@@ -8,7 +8,7 @@ export interface ArgType {
 
 export interface StoryMeta {
   title: string
-  component: ComponentType<any>
+  component: ComponentType<never>
   description?: string
   group?: string
   tags?: string[]
@@ -17,7 +17,7 @@ export interface StoryMeta {
 
 export interface Story {
   args?: Record<string, unknown>
-  render?: ComponentType<any>
+  render?: ComponentType<never>
   name?: string
 }
 
