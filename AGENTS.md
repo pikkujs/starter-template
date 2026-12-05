@@ -37,7 +37,8 @@ must accept `style` and pass it on.
   `organization()` `sendInvitationEmail`), `welcome` (from `databaseHooks.user.create.after`) and `receipt` (after a
   successful charge, `amount` preformatted) are ready to send and nothing sends them yet. Delete the ones the app has
   no use for, with their messages.
-- A new email is a name and its data in `src/types.ts`, a component with its `subject`, and an entry in `src/index.ts`.
+- A new email is a name and its data in `src/types.ts`, a component with its `subject`, an entry in `src/index.ts`
+  and made-up data in `src/samples.ts`, which is what it is previewed with.
   `emailService.send` only accepts those names, with that data.
 - Wording lives in `packages/emails/messages/<locale>.json` and is called with the locale: `m.key({}, { locale })`.
   Never call `setLocale`. A new language also goes in `project.inlang/settings.json` and `EmailLocale`.

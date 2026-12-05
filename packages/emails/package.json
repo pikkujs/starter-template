@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "^2.20.0",
-    "@pikku/emails": "file:./unpublished/pikku-emails-0.12.0.tgz",
+    "@pikku/emails": "file:./unpublished/pikku-emails-0.12.0-ec416b8f0.tgz",
     "@types/html-to-text": "^9.0.4",
     "@types/node": "^24",
     "@types/react": "^19",

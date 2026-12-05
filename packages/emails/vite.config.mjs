@@ -6,6 +6,8 @@ export default defineConfig({
   build: {
     target: 'es2022',
     minify: false,
+    // a rebuild writes over the last one: emptied first, the backend's types are gone while something else checks them
+    emptyOutDir: false,
     lib: { entry: 'src/index.ts', formats: ['es'] },
     rollupOptions: {
       external: (id) => !id.startsWith('.') && !id.startsWith('/') && !id.startsWith('\0'),

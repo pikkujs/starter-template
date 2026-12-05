@@ -15,6 +15,7 @@ import type {
 } from './types.js'
 import * as welcome from './welcome.js'
 
+export { samples } from './samples.js'
 export type * from './types.js'
 
 type Entry<N extends EmailName> = {
