@@ -1,0 +1,18 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "common_footer": "If you did not create this account, you can safely ignore this email.",
+  "magic_link_subject": "Your sign-in link for {appName}",
+  "magic_link_preview": "Use the link inside to sign in — no password needed.",
+  "magic_link_heading": "Sign in to {appName}",
+  "magic_link_intro": "Use the link below to sign in as {email}. No password needed — you can set one once you are in.",
+  "magic_link_cta": "Sign in",
+  "magic_link_fallback": "If the button does not work, copy and paste this URL into your browser:",
+  "magic_link_expiry": "This link expires in 7 days and can only be used once. If you were not expecting it, you can safely ignore this email.",
+  "reset_password_subject": "Reset your {appName} password",
+  "reset_password_preview": "Use the link inside to choose a new password.",
+  "reset_password_heading": "Reset your password",
+  "reset_password_intro": "We received a request to reset the password for {email}. Choose a new password to get back in.",
+  "reset_password_cta": "Choose a new password",
+  "reset_password_fallback": "If the button does not work, copy and paste this URL into your browser:",
+  "reset_password_expiry": "This link expires in 1 hour. If you did not ask for a reset, you can safely ignore this email."
+}
