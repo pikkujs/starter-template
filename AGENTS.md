@@ -33,6 +33,10 @@ fonts come from `packages/theme/theme.css`; the build turns classes into inline 
 string or a choice between two (no `cn()`, no `hover:` or `md:`). A component of your own that is given a `className`
 must accept `style` and pass it on.
 
+- `magic-link` and `reset-password` are sent by `src/auth.ts`. `invitation` (send it from Better Auth's
+  `organization()` `sendInvitationEmail`), `welcome` (from `databaseHooks.user.create.after`) and `receipt` (after a
+  successful charge, `amount` preformatted) are ready to send and nothing sends them yet. Delete the ones the app has
+  no use for, with their messages.
 - A new email is a name and its data in `src/types.ts`, a component with its `subject`, and an entry in `src/index.ts`.
   `emailService.send` only accepts those names, with that data.
 - Wording lives in `packages/emails/messages/<locale>.json` and is called with the locale: `m.key({}, { locale })`.

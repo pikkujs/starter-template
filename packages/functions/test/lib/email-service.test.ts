@@ -41,6 +41,60 @@ void describe('GeneratedTemplateEmailService', () => {
     assert.match(message.text!, /Choose a new password https:\/\/example\.invalid\/reset/)
   })
 
+  const invitationsAndReceipts: ProjectEmailInput[] = [
+    {
+      to: 'someone@example.invalid',
+      template: {
+        name: 'invitation',
+        data: {
+          inviteUrl: 'https://example.invalid/invite',
+          organizationName: 'Northwind',
+          inviterName: 'Ada',
+        },
+      },
+    },
+    {
+      to: 'someone@example.invalid',
+      template: {
+        name: 'receipt',
+        data: {
+          itemName: 'Pro plan',
+          amount: '$29.00',
+          date: '5 December',
+          receiptUrl: 'https://example.invalid/receipt',
+        },
+      },
+    },
+    {
+      to: 'someone@example.invalid',
+      template: {
+        name: 'welcome',
+        data: { name: 'Grace', dashboardUrl: 'https://example.invalid/app' },
+      },
+    },
+  ]
+  const expected = [
+    ['Ada invited you to join Northwind', /Accept invitation https:\/\/example\.invalid\/invite/],
+    [
+      'Your Pikku Starter receipt',
+      /Pro plan +\$29\.00\s+Date +5 December\s+View receipt https:\/\/example\.invalid\/receipt/,
+    ],
+    [
+      'Welcome to Pikku Starter',
+      /Welcome, Grace[\s\S]*Open Pikku Starter https:\/\/example\.invalid\/app/,
+    ],
+  ] as const
+
+  for (const [index, [subject, body]] of expected.entries()) {
+    void test(`renders "${subject}"`, async () => {
+      await emailService.send(invitationsAndReceipts[index]!)
+      const message = sent.at(-1)!
+      assert.equal(message.subject, subject)
+      assert.match(message.text!, body)
+      assert.doesNotMatch(message.html!, /class=|undefined|\{[a-zA-Z]+\}/)
+    })
+  }
+
   void test('lets the caller set the subject', async () => {
     await emailService.send({
       to: 'someone@example.invalid',
