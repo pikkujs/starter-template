@@ -26,6 +26,27 @@ The template ships no migrations: commit the `db/sqlite` files `db generate` wri
 service, run it again, since it only writes tables for the services the project reaches.
 Dev needs a restart after adding a function.
 
+## Emails
+
+Emails are React components in `packages/emails/src`, using `react-email` and ordinary `className`. Colours and
+fonts come from `packages/theme/theme.css`; the build turns classes into inline styles, so a class must be a literal
+string or a choice between two (no `cn()`, no `hover:` or `md:`). A component of your own that is given a `className`
+must accept `style` and pass it on.
+
+- `magic-link` and `reset-password` are sent by `src/auth.ts`. `invitation` (send it from Better Auth's
+  `organization()` `sendInvitationEmail`), `welcome` (from `databaseHooks.user.create.after`) and `receipt` (after a
+  successful charge, `amount` preformatted) are ready to send and nothing sends them yet. Delete the ones the app has
+  no use for, with their messages.
+- A new email is a name and its data in `src/types.ts`, a component with its `subject`, and an entry in `src/index.ts`.
+  `emailService.send` only accepts those names, with that data.
+- Wording lives in `packages/emails/messages/<locale>.json` and is called with the locale: `m.key({}, { locale })`.
+  Never call `setLocale`. A new language also goes in `project.inlang/settings.json` and `EmailLocale`.
+- The app's name in emails is `src/brand.ts`.
+- `services.ts` wraps whatever `emailService` the runtime passes in: that one only delivers. `pikku dev` passes one that
+  logs and sends nothing.
+- The backend imports the built package. `bun install`, `bun run dev` and `bun run build` build it; after editing
+  an email while `dev` is running, run `bun run emails:build` and restart.
+
 ## Routing
 
 Three fixed slots: `/api` (the API, Better Auth under `/api/auth/*`), `/app` (every signed-in screen,
