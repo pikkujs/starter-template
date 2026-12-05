@@ -13,6 +13,7 @@
     "homePath": "/app",
     "resetPasswordPath": "/app/auth/reset-password"
   },
+  "allowShadowedServices": ["emailService"],
   "packageMappings": {
     "packages/functions": "@project/functions"
   },

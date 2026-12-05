@@ -38,6 +38,8 @@ must accept `style` and pass it on.
 - Wording lives in `packages/emails/messages/<locale>.json` and is called with the locale: `m.key({}, { locale })`.
   Never call `setLocale`. A new language also goes in `project.inlang/settings.json` and `EmailLocale`.
 - The app's name in emails is `src/brand.ts`.
+- `services.ts` wraps whatever `emailService` the runtime passes in: that one only delivers. `pikku dev` passes one that
+  logs and sends nothing.
 - The backend imports the built package. `bun install`, `bun run dev` and `bun run build` build it; after editing
   an email while `dev` is running, run `bun run emails:build` and restart.
 
