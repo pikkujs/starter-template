@@ -18,20 +18,16 @@ import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
 import type { Kysely } from 'kysely'
-import { GeneratedTemplateEmailService, type EmailRender } from './lib/email-service.js'
+import { reloadingRender } from './lib/built-emails.js'
+import { GeneratedTemplateEmailService } from './lib/email-service.js'
 import { declareFlagsTo } from './lib/declared-flag-source.js'
 import type { DB } from '#pikku/db/schema.gen.js'
 
-// A runtime that only logs (`pikku dev`) gets the emails as they are in source, so an edit shows on the next send
-// without a restart. Anything else, a deployed stage included, renders the built package.
-const emailRenderer = async (injected: unknown) => {
-  if (!(injected instanceof LocalEmailService)) {
-    return undefined
-  }
-  // a variable, so that a bundler does not follow it into the build of a deployed app
-  const dev = '@project/emails/dev'
-  return (await import(dev)).renderEmail as EmailRender
-}
+// A runtime that only logs (`pikku dev`) re-reads the built emails when the watch build rewrote them, so an edit shows
+// on the next send without a restart. Anything else, a deployed stage included, renders the static import of the
+// built package.
+const emailRenderer = (injected: unknown) =>
+  injected instanceof LocalEmailService ? reloadingRender() : undefined
 
 export const createSingletonServices = pikkuServices(async (config, existingServices) => {
   const variables =

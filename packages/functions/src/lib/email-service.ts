@@ -30,7 +30,7 @@ export type EmailRender = (ref: EmailTemplateRef) => RenderedEmail | Promise<Ren
 type GeneratedTemplateEmailServiceOptions = {
   delegate?: EmailService
   defaultLocale?: EmailLocale
-  /** Renders a template. The built `@project/emails` when left out; `pikku dev` passes one that reads the source. */
+  /** Renders a template. The static import of the built `@project/emails` when left out; `pikku dev` passes one that re-reads the build when it changed. */
   render?: EmailRender
 }
 
