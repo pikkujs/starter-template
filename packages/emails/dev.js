@@ -1,5 +1,6 @@
 import { compile } from '@inlang/paraglide-js'
 import { createEmailSource } from '@pikku/emails/dev'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
@@ -11,8 +12,8 @@ const source = createEmailSource({
     watch: 'messages',
     run: () =>
       compile({
-        project: './project.inlang',
-        outdir: './src/paraglide',
+        project: join(root, 'project.inlang'),
+        outdir: join(root, 'src/paraglide'),
         strategy: ['baseLocale'],
         emitTsDeclarations: true,
       }),

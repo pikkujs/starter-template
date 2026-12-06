@@ -45,8 +45,10 @@ must accept `style` and pass it on.
 - The app's name in emails is `src/brand.ts`.
 - `services.ts` wraps whatever `emailService` the runtime passes in: that one only delivers. `pikku dev` passes one that
   logs and sends nothing.
-- The backend imports the built package. `bun install`, `bun run dev` and `bun run build` build it; after editing
-  an email while `dev` is running, run `bun run emails:build` and restart.
+- Under `pikku dev` the emails render from source (`packages/emails/dev.js`, through the package's own Vite config): an
+  edit to a component, a message file or the theme shows on the next send, with no build and no restart. Production
+  renders the built package, which `bun install`, `bun run dev` and `bun run build` build. `dev.js` is only used when the
+  runtime's `emailService` is the logging one.
 
 ## Routing
 
