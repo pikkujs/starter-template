@@ -1,4 +1,4 @@
-import { toText } from '@pikku/emails'
+import { toText } from '@pikku/react-email'
 import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import * as invitation from './invitation.js'

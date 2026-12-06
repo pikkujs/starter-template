@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "^2.20.0",
-    "@pikku/emails": "file:./unpublished/pikku-emails-0.12.0-50929493a.tgz",
+    "@pikku/react-email": "file:./unpublished/pikku-react-email-0.12.0-b01b61b4e.tgz",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -28,7 +28,7 @@ Dev needs a restart after adding a function.
 
 ## Emails
 
-Emails are React components in `packages/emails/src`, using the components `@pikku/emails` re-exports from `react-email`, and ordinary `className`. Colours and
+Emails are React components in `packages/emails/src`, using the components `@pikku/react-email` re-exports from `react-email`, and ordinary `className`. Colours and
 fonts come from `packages/theme/theme.css`; the build turns classes into inline styles, so a class must be a literal
 string or a choice between two (no `cn()`, no `hover:` or `md:`). A component of your own that is given a `className`
 must accept `style` and pass it on.
@@ -47,7 +47,7 @@ must accept `style` and pass it on.
   logs and sends nothing.
 - Under `pikku dev` the emails render from source (`packages/emails/dev.js`, through the package's own Vite config): an
   edit to a component, a message file or the theme shows on the next send, with no build and no restart. Production
-  renders the built package, which `bun run emails:build`, `bun run dev`, `bun run tsc` and `bun run build` build. The build inlines `@pikku/emails` and its `react-email` components into `dist`, so only `react` and `react-dom` are installed in production. `dev.js` is only used when the
+  renders the built package, which `bun run emails:build`, `bun run dev`, `bun run tsc` and `bun run build` build. The build inlines `@pikku/react-email` and its `react-email` components into `dist`, so only `react` and `react-dom` are installed in production. `dev.js` is only used when the
   runtime's `emailService` is the logging one.
 
 ## Routing

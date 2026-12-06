@@ -1,4 +1,4 @@
-import { emailStyles } from '@pikku/emails/vite'
+import { emailStyles } from '@pikku/react-email/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({

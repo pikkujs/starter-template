@@ -1,5 +1,5 @@
 import { compile } from '@inlang/paraglide-js'
-import { createEmailSource } from '@pikku/emails/dev'
+import { createEmailSource } from '@pikku/react-email/dev'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
