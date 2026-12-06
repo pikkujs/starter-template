@@ -1,4 +1,4 @@
-import { convert } from 'html-to-text'
+import { toText } from '@pikku/emails'
 import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import * as invitation from './invitation.js'
@@ -48,22 +48,6 @@ const templates: { [N in EmailName]: Entry<N> } = {
 
 const DOCTYPE =
   '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">'
-
-const toText = (html: string): string =>
-  convert(html, {
-    wordwrap: false,
-    selectors: [
-      ...['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((selector) => ({
-        selector,
-        options: { uppercase: false },
-      })),
-      // keeps a row's cells apart in the plain text
-      { selector: 'table[data-text=columns]', format: 'dataTable' },
-      { selector: 'img', format: 'skip' },
-      { selector: '[data-skip-in-text=true]', format: 'skip' },
-      { selector: 'a', options: { linkBrackets: false } },
-    ],
-  })
 
 export const renderEmail = <N extends EmailName>({
   name,

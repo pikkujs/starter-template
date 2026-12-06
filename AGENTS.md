@@ -28,7 +28,7 @@ Dev needs a restart after adding a function.
 
 ## Emails
 
-Emails are React components in `packages/emails/src`, using `react-email` and ordinary `className`. Colours and
+Emails are React components in `packages/emails/src`, using the components `@pikku/emails` re-exports from `react-email`, and ordinary `className`. Colours and
 fonts come from `packages/theme/theme.css`; the build turns classes into inline styles, so a class must be a literal
 string or a choice between two (no `cn()`, no `hover:` or `md:`). A component of your own that is given a `className`
 must accept `style` and pass it on.

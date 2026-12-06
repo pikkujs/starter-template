@@ -1,4 +1,4 @@
-import { Button, Column, Heading, Row, Section, Text } from 'react-email'
+import { Button, Column, Heading, Row, Section, Text } from '@pikku/emails'
 import { appName } from './brand.js'
 import { Layout } from './layout.js'
 import { m } from './paraglide/messages.js'
