@@ -80,7 +80,7 @@
       },
       "devDependencies": {
         "@inlang/paraglide-js": "^2.20.0",
-        "@pikku/emails": "file:./unpublished/pikku-emails-0.12.0-50929493a.tgz",
+        "@pikku/react-email": "file:./unpublished/pikku-react-email-0.12.0-b01b61b4e.tgz",
         "@types/node": "^24",
         "@types/react": "^19",
         "@types/react-dom": "^19",
@@ -506,8 +506,6 @@
 
     "@pikku/deploy-standalone": ["@pikku/deploy-standalone@0.12.33", "", { "dependencies": { "@pikku/deploy": "^0.12.21", "@pikku/migrator-sql": "^0.12.12" }, "peerDependencies": { "@pikku/core": "^0.12.159" } }, "sha512-LUj0j3tLuCVZlZBvKlYGXYE2v8DLL9QMv7DNMptyeAuXDse8T2pqLSU1lK3zbZtvDeowpnJT7VZmyok2W2il5w=="],
 
-    "@pikku/emails": ["@pikku/emails@./unpublished/pikku-emails-0.12.0-50929493a.tgz", { "dependencies": { "@react-email/render": "2.3.1", "html-to-text": "^10.0.1", "react-email": "6.11.19" }, "peerDependencies": { "@types/react": "^19", "magic-string": "^0.30.21", "oxc-parser": "^0.161.0", "react": "^19", "react-dom": "^19", "vite": "^7 || ^8" }, "optionalPeers": ["@types/react", "magic-string", "oxc-parser", "vite"] }, "sha512-10y9aHm8e8uaexIhZ5DJBlUPyfsREwZbvJQrVIboLTeeS5Zgqt1irdiXcfs2JQM4FE+3UIkZ08Wb+Net3xFjSg=="],
-
     "@pikku/fetch": ["@pikku/fetch@0.12.16", "", {}, "sha512-iZ8puFYV8r8AN2K4IDIp+UYbIP0i2XLfdquhzx63jyhVrdeZKOx5Pc+sRvAS12BA0B3OV8PjSeLaAxPbSfr/LQ=="],
 
     "@pikku/inspector": ["@pikku/inspector@0.12.125", "", { "dependencies": { "@openapi-contrib/json-schema-to-openapi-schema": "^4.3.4" }, "peerDependencies": { "@pikku/core": "^0.12.163" } }, "sha512-mIzzkbuxG4/FWJgDUM2lNkHlLvrdcVF65Knz/FLZj8Y8k3nC6E4X3gsn23+I55wKA4ax6M7R+zmoWZh1iXAhmw=="],
@@ -539,6 +537,8 @@
     "@pikku/playwright": ["@pikku/playwright@0.12.90", "", { "peerDependencies": { "@pikku/core": "^0.12.161", "@playwright/test": "^1.50.0" } }, "sha512-GLGJSOCKsw/0Q7NxwqpF/2coGagERWH8VetgJPvVaJGZ+T8j+Vzn3mGVR4FQsraXHahCbD5NCCG9qPwssikCCw=="],
 
     "@pikku/react": ["@pikku/react@0.12.23", "", { "dependencies": { "@pikku/fetch": "^0.12.16" }, "peerDependencies": { "react": "^18 || ^19", "react-dom": "^18 || ^19" } }, "sha512-S1QplCHRTsoTMwaHjjMVErbCzJLl5sgNlkOu/QEfvK2iUWH+iJ5WQDPy3FIwBqgVaqYfr6Pf/NYhnhjIife+BA=="],
+
+    "@pikku/react-email": ["@pikku/react-email@./unpublished/pikku-react-email-0.12.0-b01b61b4e.tgz", { "dependencies": { "@react-email/render": "2.3.1", "html-to-text": "^10.0.1", "react-email": "6.11.19" }, "peerDependencies": { "@types/react": "^19", "magic-string": "^0.30.21", "oxc-parser": "^0.161.0", "react": "^19", "react-dom": "^19", "vite": "^7 || ^8" }, "optionalPeers": ["@types/react", "magic-string", "oxc-parser", "vite"] }, "sha512-EBf6k5knaUeEzzz2ooYM1uU6IrYis06RB9vzv72wbAYqfNu5NFUtJKpF4Ia64oT0QptOI//yWrnPNU25IenNdQ=="],
 
     "@pikku/schedule": ["@pikku/schedule@0.12.13", "", { "dependencies": { "cron": "^4.4.0", "cron-schedule": "^6.0.0" }, "peerDependencies": { "@pikku/core": "^0.12.155" } }, "sha512-SS56vT07eDP1Zu+ewkqlZpbZPVfuvqcVtDM4EKiLma1oPS/CeK6mFDv/YzTDUK1QbHm1lK85uvC6vLyKcsfJ5Q=="],
 
