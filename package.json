@@ -10,12 +10,11 @@
     "!apps/_app_template_"
   ],
   "scripts": {
-    "postinstall": "bun run emails:build",
     "emails:build": "bun run --filter @project/emails build",
     "prebuild": "bun run emails:build && bunx --bun pikku all",
     "build": "bun run --filter '*' --if-present build",
     "dev": "bun run emails:build && bunx --bun pikku dev",
-    "tsc": "bun run --filter '*' tsc",
+    "tsc": "bun run emails:build && bun run --filter '*' tsc",
     "test": "bunx --bun pikku scenario run ci --spawn --flows sessionHealthScenario",
     "lint": "oxlint apps packages",
     "format": "oxfmt apps packages",

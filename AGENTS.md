@@ -21,7 +21,7 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 ## First run
 
 `bun install` (the `bunfig.toml` pins the hoisted linker; the isolated one installs two copies of vite and every
-page 404s silently), then `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
+page 404s silently), then `bun run emails:build` (nothing builds the emails on install, so a production install needs no dev tools), `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
 The template ships no migrations: commit the `db/sqlite` files `db generate` writes. After code starts using a new
 service, run it again, since it only writes tables for the services the project reaches.
 Dev needs a restart after adding a function.
@@ -47,7 +47,7 @@ must accept `style` and pass it on.
   logs and sends nothing.
 - Under `pikku dev` the emails render from source (`packages/emails/dev.js`, through the package's own Vite config): an
   edit to a component, a message file or the theme shows on the next send, with no build and no restart. Production
-  renders the built package, which `bun install`, `bun run dev` and `bun run build` build. `dev.js` is only used when the
+  renders the built package, which `bun run emails:build`, `bun run dev`, `bun run tsc` and `bun run build` build. The build inlines `@pikku/emails` and its `react-email` components into `dist`, so only `react` and `react-dom` are installed in production. `dev.js` is only used when the
   runtime's `emailService` is the logging one.
 
 ## Routing
