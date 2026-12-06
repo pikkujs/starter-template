@@ -222,6 +222,14 @@
         "node/no-process-env": "off",
         "no-restricted-properties": "off"
       }
+    },
+    {
+      "files": [
+        "scripts/**"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
     }
   ]
 }

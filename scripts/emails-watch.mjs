@@ -21,7 +21,9 @@ await compileMessages()
 let timer
 watch(join(root, 'messages'), () => {
   clearTimeout(timer)
-  timer = setTimeout(() => compileMessages().catch((error) => console.error(error)), 100)
+  timer = setTimeout(() => {
+    compileMessages().catch((error) => console.error(error))
+  }, 100)
 })
 
 const children = [
