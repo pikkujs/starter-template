@@ -7,7 +7,12 @@ import {
   type SendTemplateEmailInput,
   type SendTextEmailInput,
 } from '@pikku/core/services'
-import { renderEmail, type EmailLocale, type EmailTemplateRef } from '@project/emails'
+import {
+  renderEmail,
+  type EmailLocale,
+  type EmailTemplateRef,
+  type RenderedEmail,
+} from '@project/emails'
 
 export type ProjectEmailInput =
   | SendTextEmailInput
@@ -20,18 +25,24 @@ export interface ProjectEmailService {
   send<T extends SendEmailInput>(input: T & ProjectEmailInput): Promise<SendEmailResult>
 }
 
+export type EmailRender = (ref: EmailTemplateRef) => RenderedEmail | Promise<RenderedEmail>
+
 type GeneratedTemplateEmailServiceOptions = {
   delegate?: EmailService
   defaultLocale?: EmailLocale
+  /** Renders a template. The built `@project/emails` when left out; `pikku dev` passes one that reads the source. */
+  render?: EmailRender
 }
 
 export class GeneratedTemplateEmailService implements ProjectEmailService {
   private readonly delegate: EmailService
   private readonly defaultLocale: EmailLocale
+  private readonly render: EmailRender
 
   constructor(options: GeneratedTemplateEmailServiceOptions = {}) {
     this.delegate = options.delegate ?? new LocalEmailService()
     this.defaultLocale = options.defaultLocale ?? 'en'
+    this.render = options.render ?? renderEmail
   }
 
   async send(input: ProjectEmailInput): Promise<SendEmailResult> {
@@ -40,7 +51,7 @@ export class GeneratedTemplateEmailService implements ProjectEmailService {
     }
 
     const { template, ...message } = input
-    const rendered = renderEmail({
+    const rendered = await this.render({
       ...template,
       locale: template.locale ?? this.defaultLocale,
     })

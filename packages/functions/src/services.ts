@@ -18,9 +18,20 @@ import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
 import type { Kysely } from 'kysely'
-import { GeneratedTemplateEmailService } from './lib/email-service.js'
+import { GeneratedTemplateEmailService, type EmailRender } from './lib/email-service.js'
 import { declareFlagsTo } from './lib/declared-flag-source.js'
 import type { DB } from '#pikku/db/schema.gen.js'
+
+// A runtime that only logs (`pikku dev`) gets the emails as they are in source, so an edit shows on the next send
+// without a restart. Anything else, a deployed stage included, renders the built package.
+const emailRenderer = async (injected: unknown) => {
+  if (!(injected instanceof LocalEmailService)) {
+    return undefined
+  }
+  // a variable, so that a bundler does not follow it into the build of a deployed app
+  const dev = '@project/emails/dev'
+  return (await import(dev)).renderEmail as EmailRender
+}
 
 export const createSingletonServices = pikkuServices(async (config, existingServices) => {
   const variables =
@@ -33,6 +44,7 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // logs. This service renders the templates and hands it the result.
   const emailService = new GeneratedTemplateEmailService({
     delegate: existingServices?.emailService ?? new LocalEmailService(),
+    render: await emailRenderer(existingServices?.emailService),
   })
   // The durable audit sink. In a deployed stage cloud injects the platform's
   // audit service; locally it falls back to a no-op so nothing is persisted.
