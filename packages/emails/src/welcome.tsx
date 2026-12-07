@@ -10,7 +10,7 @@ export const subject = (locale: EmailLocale) => m.welcome_subject({ appName }, {
 
 export const Welcome = ({ name, dashboardUrl, locale }: Props) => (
   <Layout locale={locale} preview={m.welcome_preview({}, { locale })}>
-    <Heading className="m-0 mb-4 text-[28px] leading-8 text-foreground">
+    <Heading className="m-0 mb-4 text-3xl leading-9 text-foreground">
       {m.welcome_heading({ name }, { locale })}
     </Heading>
     <Text className="m-0 mb-6 text-base leading-7 text-muted-foreground">
@@ -18,7 +18,7 @@ export const Welcome = ({ name, dashboardUrl, locale }: Props) => (
     </Text>
     <Button
       href={dashboardUrl}
-      className="rounded-lg bg-primary px-6 py-3 font-bold text-primary-foreground"
+      className="rounded bg-primary px-6 py-3 font-bold text-primary-foreground"
     >
       {m.welcome_cta({ appName }, { locale })}
     </Button>

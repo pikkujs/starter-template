@@ -11,12 +11,12 @@ export const Layout = ({ locale, preview, children }: Props) => (
     <Head />
     <Body className="m-0 bg-background font-sans text-foreground">
       <Preview>{preview}</Preview>
-      <Container className="mx-auto max-w-[560px] px-4 py-8">
+      <Container className="mx-auto max-w-xl px-4 py-8">
         <Text className="m-0 mb-3 text-xs font-bold tracking-widest text-primary uppercase">
           {appName}
         </Text>
         {children}
-        <Text className="m-0 mt-8 text-[13px] leading-6 text-muted-foreground">
+        <Text className="m-0 mt-8 text-sm leading-6 text-muted-foreground">
           {m.common_footer({}, { locale })}
         </Text>
       </Container>
