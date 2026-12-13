@@ -1,22 +1,14 @@
 import {
-  JsonConsoleLogger,
   LocalEmailService,
-  LocalSecretService,
-  LocalVariablesService,
-  NoopAuditService,
   createInvocationAudit,
 } from '@pikku/core/services'
 import {
   createAuditedKysely,
-  KyselyFeatureFlagStore,
-  KyselyVirtualUserRunStore,
-  KyselyVirtualUserScheduleStore,
   type KyselyPikkuDB,
 } from '@pikku/kysely'
 import { pikkuServices, pikkuWireServices } from '#pikku/setup'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
-import { CFWorkerSchemaService } from '@pikku/schema-cfworker'
 import type { Kysely } from 'kysely'
 import { reloadingRender } from './lib/built-emails.js'
 import { GeneratedTemplateEmailService } from './lib/email-service.js'
@@ -30,21 +22,16 @@ const emailRenderer = (injected: unknown) =>
   injected instanceof LocalEmailService ? reloadingRender() : undefined
 
 export const createSingletonServices = pikkuServices(async (config, existingServices) => {
-  const variables =
-    existingServices?.variables ?? new TypedVariablesService(new LocalVariablesService())
-  const secrets =
-    existingServices?.secrets ?? new TypedSecretService(new LocalSecretService(variables))
-  const logger = existingServices?.logger ?? new JsonConsoleLogger()
-  const schema = existingServices?.schema ?? new CFWorkerSchemaService(logger)
+  const variables = new TypedVariablesService(existingServices.variables)
+  const secrets = new TypedSecretService(existingServices.secrets)
+  const { logger, schema, audit, featureFlags, virtualUserRunStore, virtualUserScheduleStore } =
+    existingServices
   // What a runtime injects is the transport: `pikku dev` passes one that only
   // logs. This service renders the templates and hands it the result.
   const emailService = new GeneratedTemplateEmailService({
-    delegate: existingServices?.emailService ?? new LocalEmailService(),
+    delegate: existingServices?.emailService,
     render: await emailRenderer(existingServices?.emailService),
   })
-  // The durable audit sink. In a deployed stage cloud injects the platform's
-  // audit service; locally it falls back to a no-op so nothing is persisted.
-  const audit = existingServices?.audit ?? new NoopAuditService()
   // kysely is injected by pikku dev (node:sqlite) or the CF Worker workflow (libsql).
   // The template never constructs its own dialect — dialects are cloud/runtime
   // concerns — so it must always be provided by the runtime.
@@ -65,13 +52,8 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // wire services; wire your own `credentialService` here if you need one.
   const credentialService = existingServices?.credentialService
 
-  const featureFlags = existingServices?.featureFlags ?? new KyselyFeatureFlagStore(pikkuKysely)
-  declareFlagsTo(featureFlags)
+  if (featureFlags) declareFlagsTo(featureFlags)
 
-  const virtualUserRunStore =
-    existingServices?.virtualUserRunStore ?? new KyselyVirtualUserRunStore(pikkuKysely)
-  const virtualUserScheduleStore =
-    existingServices?.virtualUserScheduleStore ?? new KyselyVirtualUserScheduleStore(pikkuKysely)
 
   return {
     ...(existingServices ?? {}),
