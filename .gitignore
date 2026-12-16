@@ -49,3 +49,6 @@ coverage
 # Standalone deploy output and the CI-only throwaway config (written at run time, never committed)
 .deploy
 pikku.ci.config.json
+
+# inlang writes a local cache next to each project.inlang (its README included); never commit it
+.lix/
