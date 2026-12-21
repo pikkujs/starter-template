@@ -27,7 +27,7 @@ watch(join(root, 'messages'), () => {
 })
 
 const children = [
-  ['vite', ['build', '--watch', '--logLevel', 'warn']],
+  ['vite', ['build', '--watch', '--bypass-lock', '--logLevel', 'warn']],
   ['tsc', ['-p', 'tsconfig.build.json', '--watch', '--preserveWatchOutput']],
 ].map(([command, args]) =>
   spawn('bunx', ['--bun', command, ...args], { cwd: root, stdio: 'inherit' })

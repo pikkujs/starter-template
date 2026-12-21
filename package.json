@@ -14,13 +14,13 @@
     "emails:build": "bun run --filter @project/emails build",
     "prebuild": "bun run emails:build && bunx --bun pikku all",
     "build": "bun run --filter '*' --if-present build",
-    "dev": "node scripts/dev.mjs",
+    "dev": "bun scripts/dev.mjs",
     "tsc": "bun run emails:build && bun run --filter '*' tsc",
     "test": "bunx --bun pikku scenario run ci --spawn --flows sessionHealthScenario",
-    "lint": "oxlint apps packages",
-    "format": "oxfmt apps packages",
-    "format:check": "oxfmt --check apps packages",
-    "emails:watch": "node scripts/emails-watch.mjs"
+    "lint": "bun lint apps packages",
+    "format": "bun fmt apps packages",
+    "format:check": "bun fmt --check apps packages",
+    "emails:watch": "bun scripts/emails-watch.mjs"
   },
   "dependencies": {
     "@pikku/bun-server": "0.12.20",
@@ -35,9 +35,6 @@
     "@pikku/cli": "0.12.231",
     "@pikku/deploy-standalone": "0.12.39",
     "@types/node": "^26.6.6",
-    "oxfmt": "^0.77.0",
-    "oxlint": "^1.92.0",
-    "oxlint-tsgolint": "^7.0.2006",
     "typescript": "^7.0.2"
   },
   "packageManager": "bun@1.5.0"

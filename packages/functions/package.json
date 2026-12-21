@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "//tsc": "No tsconfig of its own: the root tsconfig.json is the backend's, and it is found by directory lookup from here — which is also how `pikku cloud verify` runs it. Without this script `bun run --filter '*' tsc` matches on script NAME and silently skips the whole backend.",
-    "tsc": "tsc --noEmit",
-    "db:types": "pikku db types"
+    "tsc": "bunx --bun tsc --noEmit",
+    "db:types": "bunx --bun pikku db types"
   },
   "dependencies": {
     "@pikku/addon-admin": "0.12.26",
