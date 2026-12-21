@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 7104",
-    "build": "vite build",
-    "preview": "vite preview --port 7104",
-    "lint": "oxlint",
-    "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide",
-    "tsc": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/app-tsc.tsbuildinfo"
+    "dev": "bunx --bun vite dev --port 7104",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview --port 7104",
+    "lint": "bun lint",
+    "i18n:compile": "bunx --bun paraglide-js compile --project ./project.inlang --outdir ./src/paraglide",
+    "tsc": "bunx --bun tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/app-tsc.tsbuildinfo"
   },
   "dependencies": {
     "@pikku/fetch": "0.12.16",
@@ -32,7 +32,6 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.80.0",
     "tailwindcss": "^4.1.0",
     "tw-animate-css": "^1.3.0",
     "typescript": "^7.0.2",
