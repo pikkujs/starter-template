@@ -22,6 +22,8 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 
 `bun install` (the `bunfig.toml` pins the hoisted linker; the isolated one installs two copies of vite and every
 page 404s silently), then `bun run emails:build` (nothing builds the emails on install, so a production install needs no dev tools), `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
+The dev server and a standalone build sign content URLs with the `PIKKU_CONTENT_SIGNING_KEY` secret and stop without it.
+Studio provides it. Running outside Studio, put your own random value in `.env` (`openssl rand -hex 32`) and keep it.
 The template ships no migrations: commit the `db/sqlite` files `db generate` writes. After code starts using a new
 service, run it again, since it only writes tables for the services the project reaches.
 Dev needs a restart after adding a function.
