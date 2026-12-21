@@ -23,22 +23,22 @@
     "emails:watch": "node scripts/emails-watch.mjs"
   },
   "dependencies": {
-    "@pikku/bun-server": "0.12.19",
-    "@pikku/core": "0.12.169",
+    "@pikku/bun-server": "0.12.20",
+    "@pikku/core": "0.12.173",
     "@pikku/fetch": "0.12.16",
-    "@pikku/kysely": "0.13.50",
-    "@pikku/kysely-bun-sqlite": "0.12.14",
-    "@pikku/kysely-sqlite": "0.12.21",
-    "@pikku/schedule": "0.12.14"
+    "@pikku/kysely": "0.13.52",
+    "@pikku/kysely-bun-sqlite": "0.12.15",
+    "@pikku/kysely-sqlite": "0.12.22",
+    "@pikku/schedule": "0.12.16"
   },
   "devDependencies": {
-    "@pikku/cli": "0.12.224",
-    "@pikku/deploy-standalone": "0.12.38",
+    "@pikku/cli": "0.12.231",
+    "@pikku/deploy-standalone": "0.12.39",
     "@types/node": "^26.6.6",
     "oxfmt": "^0.77.0",
     "oxlint": "^1.92.0",
     "oxlint-tsgolint": "^7.0.2006",
     "typescript": "^7.0.2"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.5.0"
 }

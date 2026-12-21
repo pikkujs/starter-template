@@ -1,11 +1,5 @@
-import {
-  LocalEmailService,
-  createInvocationAudit,
-} from '@pikku/core/services'
-import {
-  createAuditedKysely,
-  type KyselyPikkuDB,
-} from '@pikku/kysely'
+import { LocalEmailService, createInvocationAudit } from '@pikku/core/services'
+import { createAuditedKysely, type KyselyPikkuDB } from '@pikku/kysely'
 import { pikkuServices, pikkuWireServices } from '#pikku/setup'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
@@ -53,7 +47,6 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   const credentialService = existingServices?.credentialService
 
   if (featureFlags) declareFlagsTo(featureFlags)
-
 
   return {
     ...(existingServices ?? {}),

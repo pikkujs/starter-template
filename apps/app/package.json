@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@pikku/fetch": "0.12.16",
-    "@pikku/react": "^0.12.23",
+    "@pikku/react": "^0.12.24",
     "@project/blocks": "workspace:*",
     "@project/theme": "workspace:*",
     "@tanstack/react-query": "^5.66.0",
@@ -26,16 +26,16 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "^2.20.0",
-    "@pikku/vite": "^0.12.1",
+    "@pikku/vite": "^0.12.4",
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/vite": "^4.1.0",
     "@types/node": "^24",
     "@types/react": "^19",
-    "@vitejs/plugin-react": "^4.5.2",
+    "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.80.0",
     "tailwindcss": "^4.1.0",
     "tw-animate-css": "^1.3.0",
     "typescript": "^7.0.2",
-    "vite": "^7.0.0"
+    "vite": "^8.4.5"
   }
 }
