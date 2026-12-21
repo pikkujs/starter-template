@@ -48,8 +48,8 @@ must accept `style` and pass it on.
 - `services.ts` wraps whatever `emailService` the runtime passes in: that one only delivers. `pikku dev` passes one that
   logs and sends nothing.
 - The app always renders the built `packages/emails/dist/index.js`, in dev too, so what is sent is what ships.
-  `bun run dev` builds the emails, keeps a watch build of `packages/emails` running (components, message files, theme:
-  `bun run emails:watch`) and starts `pikku dev`. When the runtime's `emailService` is the logging one,
+  `bun run dev` is `pikku dev`, which builds the emails and builds them again when a component, a message file or the theme
+  changes. When the runtime's `emailService` is the logging one,
   `src/lib/built-emails.ts` imports the built file again when it changed, so an edit shows on the next send, without a
   restart. After a change, `bun run emails:build` makes sure the build is current. `bun run emails:build`, `tsc` and
   `build` build it too. The build inlines `@pikku/react-email` and its `react-email` components into `dist`, so only
