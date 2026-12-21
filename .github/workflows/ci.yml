@@ -53,6 +53,7 @@ jobs:
           PORT: '3000'
           PIKKU_DATA_DIR: ${{ runner.temp }}/pikku-data
           BETTER_AUTH_SECRET: ci-only-not-a-real-secret-0123456789
+          PIKKU_CONTENT_SIGNING_KEY: ci-only-not-a-real-secret-9876543210
         run: |
           mkdir -p "$PIKKU_DATA_DIR"
           ./root db migrate
