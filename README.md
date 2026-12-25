@@ -6,7 +6,8 @@ generated `theme.css`). `bunfig.toml` pins bun's hoisted linker; see AGENTS.md f
 ## The loop
 
 ```bash
-# edit packages/theme/themes/<id>.json and active.json; theme.css is generated from them
+# edit packages/theme/themes/<id>.json and active.json; then write theme.css from them:
+bun run theme
 bunx shadcn@latest add dialog                       # from apps/app; lands in packages/blocks/src/ui
 bun run lint                                        # @shadcn/lint + react/jsx-no-literals
 ```

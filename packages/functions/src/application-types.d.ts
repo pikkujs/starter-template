@@ -11,6 +11,7 @@ import type { DB } from '#pikku/db/schema.gen.js'
 import type { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import type { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import type { auth } from './auth.js'
+import type { FirstAccountService } from './services/first-account-service.js'
 import type { ProjectEmailService } from './lib/email-service.js'
 import type { AnalyticsEvent } from './scaffold/analytics/analytics.gen.js'
 
@@ -36,6 +37,7 @@ export interface SingletonServices extends CoreSingletonServices<Config> {
   // optional in CoreSingletonServices, which otherwise makes every emailService
   // use read as possibly-undefined and forces needless `!`/guards in functions.
   emailService: ProjectEmailService
+  firstAccount: FirstAccountService
   // File storage, supplied by the runtime. Optional in CoreSingletonServices, so
   // it is declared here to spare every function that uses it a guard.
   content: ContentService

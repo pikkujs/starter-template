@@ -9,7 +9,8 @@
     "preview": "bunx --bun vite preview --port 7104",
     "lint": "bun lint",
     "i18n:compile": "bunx --bun paraglide-js compile --project ./project.inlang --outdir ./src/paraglide",
-    "tsc": "bunx --bun tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/app-tsc.tsbuildinfo"
+    "tsc": "bun run generate && bunx --bun tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/app-tsc.tsbuildinfo",
+    "generate": "bun run i18n:compile --silent && bun generate-routes.ts"
   },
   "dependencies": {
     "@pikku/fetch": "0.12.16",
@@ -25,10 +26,12 @@
     "react-dom": "^19.2.5"
   },
   "devDependencies": {
+    "@babel/core": "^7.26.0",
     "@inlang/paraglide-js": "^2.20.0",
     "@pikku/vite": "^0.12.4",
     "@shadcn/lint": "^0.2.5",
     "@tailwindcss/vite": "^4.1.0",
+    "@tanstack/router-generator": "^1.132.0",
     "@types/node": "^24",
     "@types/react": "^19",
     "@vitejs/plugin-react": "^6.3.1",

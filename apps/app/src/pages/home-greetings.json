@@ -1,0 +1,42 @@
+[
+  {
+    "lang": "ar",
+    "dir": "rtl",
+    "text": "مرحبًا بك في Appi Starter"
+  },
+  {
+    "lang": "de",
+    "dir": "ltr",
+    "text": "Willkommen bei Appi Starter"
+  },
+  {
+    "lang": "es",
+    "dir": "ltr",
+    "text": "Te damos la bienvenida a Appi Starter"
+  },
+  {
+    "lang": "fr",
+    "dir": "ltr",
+    "text": "Bienvenue sur Appi Starter"
+  },
+  {
+    "lang": "hi",
+    "dir": "ltr",
+    "text": "Appi Starter में आपका स्वागत है"
+  },
+  {
+    "lang": "ja",
+    "dir": "ltr",
+    "text": "Appi Starter へようこそ"
+  },
+  {
+    "lang": "pt",
+    "dir": "ltr",
+    "text": "Boas-vindas ao Appi Starter"
+  },
+  {
+    "lang": "zh",
+    "dir": "ltr",
+    "text": "欢迎使用 Appi Starter"
+  }
+]

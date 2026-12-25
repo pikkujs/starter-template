@@ -39,9 +39,6 @@ export const Route = createRootRoute({
   ),
 })
 
-// Applies the saved colour scheme before first paint so a dark user never flashes light.
-const schemeScript = `try{var s=localStorage.getItem('${COLOR_SCHEME_KEY}');if(s==='dark')document.documentElement.classList.add('dark')}catch(e){}`
-
 function referrerOrigin(): string | undefined {
   try {
     return document.referrer ? new URL(document.referrer).origin : undefined
@@ -49,6 +46,9 @@ function referrerOrigin(): string | undefined {
     return undefined
   }
 }
+
+// Applies the saved colour scheme before first paint so a dark user never flashes light.
+const schemeScript = `try{var s=localStorage.getItem('${COLOR_SCHEME_KEY}');if(s==='dark')document.documentElement.classList.add('dark')}catch(e){}`
 
 function RootDocument({ children }: { children: ReactNode }) {
   const [locale, setLocaleRaw] = useState<string>(defaultLocale)
@@ -112,14 +112,8 @@ function RootDocument({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('message', onMessage)
   }, [])
 
-  const setLocale = (next: string) => {
-    localStorage.setItem(LOCALE_KEY, next)
-    setLocaleRaw(next)
-    setActiveLocale(next as (typeof supportedLocales)[number])
-  }
-
   return (
-    <html lang={locale} dir={localeDir(locale)}>
+    <html lang={locale} dir={localeDir(locale)} suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: schemeScript }} />

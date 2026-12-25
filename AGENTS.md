@@ -4,6 +4,7 @@
   add a missing one from `apps/app` with `bunx shadcn@latest add <name>`, then make it lint-clean (strings through `m.*()`, flow-relative classes).
 - Every colour, radius and font comes from `packages/theme/theme.css` tokens. Change the look with
   the preset files in `packages/theme/themes` (they name the Google Fonts to load), never by editing `theme.css` or adding literals.
+  After editing one by hand run `bun run theme`, which writes `theme.css` again.
 - After any UI change run `bun run lint` in `apps/app` and fix every error. `@shadcn/lint` names what to use
   instead; do not add disable comments.
 - User-visible strings go through `m.*()` from `@/i18n/messages`; `react/jsx-no-literals` enforces it.
@@ -24,9 +25,55 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 page 404s silently), then `bun run emails:build` (nothing builds the emails on install, so a production install needs no dev tools), `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
 The dev server and a standalone build sign content URLs with the `PIKKU_CONTENT_SIGNING_KEY` secret and stop without it.
 Studio provides it. Running outside Studio, put your own random value in `.env` (`openssl rand -hex 32`) and keep it.
-The template ships no migrations: commit the `db/sqlite` files `db generate` writes. After code starts using a new
+Commit the `db/sqlite` files `db generate` writes. After code starts using a new
 service, run it again, since it only writes tables for the services the project reaches.
 Dev needs a restart after adding a function.
+
+## Sign-in options
+
+`packages/functions/src/auth.ts` decides how people sign in. `getSignInOptions` reads it and the screens follow, so do
+not edit the login page to add or remove a method. Pick what the app needs:
+
+- **Invitation only** (shipped): people are added from Studio's Users tab. Nothing to change.
+- **Anyone can sign up**: set `emailAndPassword.disableSignUp` to `false`. The login page links to `/app/auth/sign-up`.
+  Leave `magicLink`'s own `disableSignUp` on, unless a link sent to an unknown address should create an account too.
+- **Google**: add the block below, set the `GOOGLE_OAUTH` secret (`{"clientId":"…","clientSecret":"…"}`) and register
+  `<app URL>/api/auth/callback/google` with Google. Keep `disableSignUp: true` for an invitation-only app: an invited
+  person follows their email link once, which verifies the address, and can use Google from then on. The button stays
+  hidden until the secret is set.
+- **No email link**: remove `magicLink()`. Invitations then only create the account, and the person sets a password
+  through "Forgot your password?".
+- **No password**: set `emailAndPassword.enabled` to `false`. The first account is created with a password, so create
+  it before you turn passwords off.
+
+```ts
+const google = (await secrets.hasSecret('GOOGLE_OAUTH'))
+  ? (await secrets.getSecret('GOOGLE_OAUTH'))?.reveal()
+  : undefined
+// in betterAuth({ … })
+socialProviders: google ? { google: { ...google, disableSignUp: true } } : {},
+```
+
+Another provider also needs its button on `LoginPage.tsx`, next to Google's, and a field in `getSignInOptions`.
+
+## The first account
+
+While nobody has an account, every sign-in screen opens `/app/auth/setup`. Whoever completes it becomes the admin, and it
+then closes for good. Under `pikku dev` it asks for nothing more. A deployed app asks for the `SETUP_CODE` secret
+(`openssl rand -hex 16`) and stays closed until one is set, so a stranger cannot claim it. Tell the app's owner the code.
+
+Roles are in `packages/functions/src/definitions/roles.ts`. Adding people and removing their access is done in Studio, so the
+app has no screen for it.
+
+## The welcome page
+
+`HomePage.tsx` is a placeholder, shown at `/` and `/app`. It is not a design to follow. Delete it with the app's first
+screen, at both addresses, and take no layout, colour or wording from it. The theme is neutral for the same reason: choose the
+app's own. The sign-in screens are plain and share `AuthLayout`, so restyling that one file restyles them all. An app without
+accounts can delete them.
+
+The app's name is `app__name` in `apps/app/messages/en.json`, the titles in `apps/app/src/app-meta.ts` and `appName` in
+`packages/emails/src/brand.ts`.
 
 ## Emails
 
@@ -59,15 +106,10 @@ must accept `style` and pass it on.
 ## Routing
 
 Three fixed slots: `/api` (the API, Better Auth under `/api/auth/*`), `/app` (every signed-in screen,
-`app.orders.$orderId.tsx` style files under `apps/app/src/routes`) and `/` (the marketing page; the starter
-redirects to `/app`). The `app.tsx` layout gates everything nested under it with `beforeLoad`; auth screens use the
+`app.orders.$orderId.tsx` style files under `apps/app/src/routes`) and `/` (public: a
+landing page, or a redirect to `/app` for an app that has none). The `app.tsx` layout gates everything nested under it with `beforeLoad`; auth screens use the
 non-nested `app_.auth.login.tsx` form so they stay outside the gate. A route file with children is a layout and must
 render `<Outlet />`; put a list in `app.orders.index.tsx`.
-
-## Navigation and the phone
-
-`useNavItems()` in `src/components/layout/nav.tsx` is the one place navigation is defined; add a screen there and it
-shows in the desktop sidebar (`NavList`) and in the phone's bottom bar (`MobileTabBar`), both mounted by `AppShell`.
 
 ## Virtual users
 
@@ -78,5 +120,5 @@ the `defineVirtualUsers` call, `pikku.config.json` (`scenarios` virtual users), 
 
 ## Scenarios
 
-Inline zod schemas on functions must be exported consts (PKU489). Local virtual user sign-in grants no virtual user roles; a
-scoped RPC 403s until the role row exists (see the pikku-scenario skill).
+Inline zod schemas on functions must be exported consts (PKU489). Under `pikku dev` a virtual user signs in with
+the roles it declares; anywhere else a scoped RPC 403s until the role is granted (see the pikku-scenario skill).

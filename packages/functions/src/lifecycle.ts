@@ -1,18 +1,18 @@
-import type { Kysely } from 'kysely'
 import {
   VIRTUAL_USER_SIGN_IN_OPT_IN_ENV,
   provisionVirtualUsers,
   resolveVirtualUserSignIn,
 } from '@pikku/better-auth'
-import { KyselyScopeService, type KyselyPikkuDB } from '@pikku/kysely'
 import { pikkuServerLifecycle } from '#pikku/setup'
+import { syncDeclaredRoles } from './lib/declared-roles.js'
 import {
   virtualUserConfigs,
   virtualUserEnvironments,
 } from '#pikku/scenarios/pikku-virtual-users.gen.js'
 
 export const lifecycle = pikkuServerLifecycle({
-  afterStart: async ({ auth, scopeService, kysely, logger, variables }) => {
+  afterStart: async ({ auth, scopeService, logger, variables }) => {
+    if (scopeService) await syncDeclaredRoles(scopeService)
     const gate = resolveVirtualUserSignIn(await variables.get(VIRTUAL_USER_SIGN_IN_OPT_IN_ENV))
     if (gate.reason !== 'allow-outside-dev-env') {
       return
@@ -23,8 +23,7 @@ export const lifecycle = pikkuServerLifecycle({
     const { created, skipped } = await provisionVirtualUsers(
       {
         auth,
-        scopeService:
-          scopeService ?? new KyselyScopeService(kysely as unknown as Kysely<KyselyPikkuDB>),
+        scopeService,
         logger,
       },
       {

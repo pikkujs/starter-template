@@ -1,11 +1,13 @@
 import { LocalEmailService, createInvocationAudit } from '@pikku/core/services'
-import { createAuditedKysely, type KyselyPikkuDB } from '@pikku/kysely'
+import { KyselyScopeService, createAuditedKysely, type KyselyPikkuDB } from '@pikku/kysely'
 import { pikkuServices, pikkuWireServices } from '#pikku/setup'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
+import { resolveVirtualUserSignIn } from '@pikku/better-auth'
 import type { Kysely } from 'kysely'
 import { reloadingRender } from './lib/built-emails.js'
 import { GeneratedTemplateEmailService } from './lib/email-service.js'
+import { FirstAccountService } from './services/first-account-service.js'
 import { declareFlagsTo } from './lib/declared-flag-source.js'
 import type { DB } from '#pikku/db/schema.gen.js'
 
@@ -33,8 +35,6 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
     throw new Error('kysely service was not injected by the runtime (pikku dev / cloud)')
   }
   const kysely: Kysely<DB> = existingServices.kysely
-  // Pikku's own stores read their tables from the same database, typed by Pikku rather than by this app.
-  const pikkuKysely = kysely as unknown as Kysely<KyselyPikkuDB>
 
   // Per-user credential store (wire.getCredential) — needed by addons imported
   // with --auth per-user/delegated. A deployed stage injects it: credentials are
@@ -46,19 +46,31 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // wire services; wire your own `credentialService` here if you need one.
   const credentialService = existingServices?.credentialService
 
+  // Who holds which role. `pikku dev` injects this; a standalone build does not, and without it nobody is an admin.
+  const scopeService =
+    existingServices.scopeService ??
+    new KyselyScopeService(kysely as unknown as Kysely<KyselyPikkuDB>)
+
   if (featureFlags) declareFlagsTo(featureFlags)
 
   return {
-    ...(existingServices ?? {}),
+    ...existingServices,
     config,
     variables,
     secrets,
     schema,
     logger,
     emailService,
+    firstAccount: new FirstAccountService(
+      kysely,
+      existingServices.secrets,
+      // Better Auth's own reading of "this process is `pikku dev`": never true in production.
+      resolveVirtualUserSignIn().mayProvision,
+    ),
     audit,
     featureFlags,
     kysely,
+    scopeService,
     virtualUserRunStore,
     virtualUserScheduleStore,
     ...(credentialService ? { credentialService } : {}),

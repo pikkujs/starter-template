@@ -19,8 +19,8 @@ import { virtualUserList } from '#pikku/scenarios/pikku-virtual-users.gen.js'
  * available to every function as `services.auth`. Better Auth is given the app's
  * own kysely: the CamelCasePlugin maps Better Auth's camelCase field names onto
  * the snake_case columns created in db/sqlite/0001-better-auth.sql, keeping the whole DB
- * on one naming convention. To offer Google / GitHub / ... add a `socialProviders`
- * entry (and a button on the login page) — the CLI will wire its secret too.
+ * on one naming convention. The sign-in screens read this config through
+ * `getSignInOptions`, so turning a method on or off here is the whole change: AGENTS.md, "Sign-in options".
  */
 // The factory receives the FULL singleton services (emailService, logger, …) —
 // destructure whatever you need, e.g. `{ kysely, secrets, emailService }` to wire

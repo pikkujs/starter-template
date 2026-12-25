@@ -40,6 +40,9 @@ coverage
 .opencode
 .reports
 
+# Locks the pikku CLI takes while it generates
+.tmp/
+
 # Agent critique/review scratch — local to a working copy, never part of the template
 .impeccable
 

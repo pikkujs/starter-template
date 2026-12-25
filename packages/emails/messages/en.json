@@ -4,7 +4,7 @@
   "magic_link_subject": "Your sign-in link for {appName}",
   "magic_link_preview": "Use the link inside to sign in — no password needed.",
   "magic_link_heading": "Sign in to {appName}",
-  "magic_link_intro": "Use the link below to sign in as {email}. No password needed — you can set one once you are in.",
+  "magic_link_intro": "Use the link below to sign in as {email}. No password needed.",
   "magic_link_cta": "Sign in",
   "magic_link_fallback": "If the button does not work, copy and paste this URL into your browser:",
   "magic_link_expiry": "This link expires in 7 days and can only be used once. If you were not expecting it, you can safely ignore this email.",
