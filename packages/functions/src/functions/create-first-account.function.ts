@@ -26,9 +26,11 @@ export const createFirstAccount = pikkuSessionlessFunc({
     }
     const state = await firstAccount.state()
     if (state === 'closed') throw new ConflictError('FIRST_ACCOUNT_EXISTS')
-    if (state === 'unconfigured') throw new ForbiddenError('SETUP_CODE_NOT_SET')
-    if (state === 'code' && !(await firstAccount.acceptsCode(setupCode))) {
-      throw new ForbiddenError('SETUP_CODE_WRONG')
+    const codeRefused = state === 'code' && !(await firstAccount.acceptsCode(setupCode))
+    if (state === 'unconfigured' || codeRefused) {
+      // Not a permission: nobody has a session yet, and without one Pikku refuses or skips a permission, never runs it.
+      // oxlint-disable-next-line pikku/no-forbidden-in-function -- the caller is known only by the code in the payload
+      throw new ForbiddenError(codeRefused ? 'SETUP_CODE_WRONG' : 'SETUP_CODE_NOT_SET')
     }
     if (!(await firstAccount.claim())) throw new ConflictError('FIRST_ACCOUNT_EXISTS')
 

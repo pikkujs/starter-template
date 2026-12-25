@@ -13,7 +13,7 @@
     "generate": "bun run i18n:compile --silent && bun generate-routes.ts"
   },
   "dependencies": {
-    "@pikku/fetch": "0.12.16",
+    "@pikku/fetch": "0.12.17",
     "@pikku/react": "^0.12.24",
     "@project/blocks": "workspace:*",
     "@project/theme": "workspace:*",
