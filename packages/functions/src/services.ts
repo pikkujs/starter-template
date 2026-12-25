@@ -1,5 +1,5 @@
 import { LocalEmailService, createInvocationAudit } from '@pikku/core/services'
-import { KyselyScopeService, createAuditedKysely, type KyselyPikkuDB } from '@pikku/kysely'
+import { createAuditedKysely } from '@pikku/kysely'
 import { pikkuServices, pikkuWireServices } from '#pikku/setup'
 import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
@@ -46,11 +46,6 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
   // wire services; wire your own `credentialService` here if you need one.
   const credentialService = existingServices?.credentialService
 
-  // Who holds which role. `pikku dev` injects this; a standalone build does not, and without it nobody is an admin.
-  const scopeService =
-    existingServices.scopeService ??
-    new KyselyScopeService(kysely as unknown as Kysely<KyselyPikkuDB>)
-
   if (featureFlags) declareFlagsTo(featureFlags)
 
   return {
@@ -70,7 +65,6 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
     audit,
     featureFlags,
     kysely,
-    scopeService,
     virtualUserRunStore,
     virtualUserScheduleStore,
     ...(credentialService ? { credentialService } : {}),

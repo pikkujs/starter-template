@@ -14,6 +14,7 @@
     "emails:build": "bun run --filter @project/emails build",
     "prebuild": "bun run emails:build && bunx --bun pikku all",
     "build": "bun run --filter '*' --if-present build",
+    "build:standalone": "bunx --bun pikku deploy apply -p standalone --runtime bun --platformServices ./platform/standalone.ts",
     "dev": "bunx --bun pikku dev",
     "theme": "bun packages/theme/build.ts && bun fmt packages/theme",
     "tsc": "bun run emails:build && bun run --filter '*' tsc",

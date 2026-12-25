@@ -62,6 +62,9 @@ While nobody has an account, every sign-in screen opens `/app/auth/setup`. Whoev
 then closes for good. Under `pikku dev` it asks for nothing more. A deployed app asks for the `SETUP_CODE` secret
 (`openssl rand -hex 16`) and stays closed until one is set, so a stranger cannot claim it. Tell the app's owner the code.
 
+Build a standalone binary with `bun run build:standalone`: it passes in the role store that `pikku dev` supplies by itself. Without
+that store the first account cannot be made an admin, so creating it is refused.
+
 Roles are in `packages/functions/src/definitions/roles.ts`. Adding people and removing their access is done in Studio, so the
 app has no screen for it.
 
