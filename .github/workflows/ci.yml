@@ -12,6 +12,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +31,7 @@ jobs:
       - name: Generate the database migrations
         # Only the template has none; a project's own committed migrations are what gets built.
         run: |
-          [ -d db/sqlite ] && exit 0
+          ls db/*/*.sql >/dev/null 2>&1 && exit 0
           bunx --bun pikku bootstrap
           bunx --bun pikku all
           bunx --bun pikku db generate
@@ -55,6 +62,10 @@ jobs:
           BETTER_AUTH_SECRET: ci-only-not-a-real-secret-0123456789
           PIKKU_CONTENT_SIGNING_KEY: ci-only-not-a-real-secret-9876543210
         run: |
+          # A SQLite build keeps its database in PIKKU_DATA_DIR; a Postgres one opens DATABASE_URL.
+          if [ "$(jq -r .db.engine "$GITHUB_WORKSPACE/pikku.config.json")" = postgres ]; then
+            export DATABASE_URL=postgres://postgres:ci-only@localhost:5432/postgres
+          fi
           mkdir -p "$PIKKU_DATA_DIR"
           ./root db migrate
           ./root > "$RUNNER_TEMP/standalone.log" 2>&1 &

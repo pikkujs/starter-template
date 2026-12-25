@@ -28,7 +28,7 @@ export const createSingletonServices = pikkuServices(async (config, existingServ
     delegate: existingServices?.emailService,
     render: await emailRenderer(existingServices?.emailService),
   })
-  // kysely is injected by pikku dev (node:sqlite) or the CF Worker workflow (libsql).
+  // kysely is injected by the runtime, for the engine in pikku.config.json (`db.engine`).
   // The template never constructs its own dialect — dialects are cloud/runtime
   // concerns — so it must always be provided by the runtime.
   if (!existingServices?.kysely) {

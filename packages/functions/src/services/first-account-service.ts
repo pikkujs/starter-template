@@ -1,4 +1,4 @@
-import type { Kysely } from 'kysely'
+import { sql, type Kysely } from 'kysely'
 import type { SecretService } from '@pikku/core/services'
 import type { DB } from '#pikku/db/schema.gen.js'
 
@@ -43,7 +43,7 @@ export class FirstAccountService {
   async claim(): Promise<boolean> {
     const claimed = await this.kysely
       .insertInto('firstAccountClaim')
-      .values({ id: 1, claimedAt: new Date().toISOString() })
+      .values({ id: 1 })
       .onConflict((conflict) => conflict.doNothing())
       .returning('id')
       .executeTakeFirst()
@@ -59,7 +59,7 @@ export class FirstAccountService {
     const person = await this.kysely
       .selectFrom('user')
       .select('id')
-      .where((eb) => eb.or([eb('virtualUser', 'is', null), eb('virtualUser', '=', 0)]))
+      .where(sql<boolean>`${sql.ref('virtualUser')} is not true`)
       .limit(1)
       .executeTakeFirst()
     return person !== undefined

@@ -17,9 +17,11 @@
     "build:standalone": "bunx --bun pikku deploy apply -p standalone --runtime bun --platformServices ./platform/standalone.ts",
     "dev": "bunx --bun pikku dev",
     "theme": "bun packages/theme/build.ts && bun fmt packages/theme",
+    "db:use": "bun scripts/database.ts use",
+    "db:check": "bun scripts/database.ts check",
     "tsc": "bun run emails:build && bun run --filter '*' tsc",
     "test": "bunx --bun pikku scenario run ci --spawn --flows sessionHealthScenario",
-    "lint": "bun lint apps packages",
+    "lint": "bun run db:check && bun lint apps packages",
     "format": "bun fmt apps packages",
     "format:check": "bun fmt --check apps packages"
   },
@@ -29,10 +31,12 @@
     "@pikku/fetch": "0.12.16",
     "@pikku/kysely": "0.13.52",
     "@pikku/kysely-bun-sqlite": "0.12.15",
+    "@pikku/kysely-postgres": "0.12.35",
     "@pikku/kysely-sqlite": "0.12.22",
     "@pikku/schedule": "0.12.16"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@pikku/cli": "0.12.231",
     "@pikku/code-edit": "0.12.17",
     "@pikku/deploy-standalone": "0.12.39",

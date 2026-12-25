@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth'
 import { magicLink } from 'better-auth/plugins'
 import { VIRTUAL_USER_SIGN_IN_OPT_IN_ENV, pikkuVirtualUser, pikkuBan } from '@pikku/better-auth'
 import { pikkuBetterAuth } from '#pikku/auth'
+import { databaseType } from './lib/database-type.js'
 import { sessionCookieCacheMaxAge } from './lib/session-cookie.js'
 import { virtualUserList } from '#pikku/scenarios/pikku-virtual-users.gen.js'
 
@@ -18,7 +19,7 @@ import { virtualUserList } from '#pikku/scenarios/pikku-virtual-users.gen.js'
  * (and the database) off the injected `services`; the resolved instance is then
  * available to every function as `services.auth`. Better Auth is given the app's
  * own kysely: the CamelCasePlugin maps Better Auth's camelCase field names onto
- * the snake_case columns created in db/sqlite/0001-better-auth.sql, keeping the whole DB
+ * the snake_case columns `pikku db generate` writes for it, keeping the whole DB
  * on one naming convention. The sign-in screens read this config through
  * `getSignInOptions`, so turning a method on or off here is the whole change: AGENTS.md, "Sign-in options".
  */
@@ -48,7 +49,7 @@ export const auth = pikkuBetterAuth(
 
     return betterAuth({
       secret: BETTER_AUTH_SECRET,
-      database: { db: kysely, type: 'sqlite' },
+      database: { db: kysely, type: databaseType(kysely) },
       emailAndPassword: {
         enabled: true,
         // Invite-only: closes /api/auth/sign-up/email so nobody can self-register.
@@ -92,12 +93,11 @@ export const auth = pikkuBetterAuth(
         cookieCache: { enabled: true, maxAge: SESSION_COOKIE_CACHE_MAX_AGE },
       },
       advanced: { database: { generateId: 'uuid' } },
-      // Scenario virtual users: synthetic users (user.virtualUser = true, see
-      // db/sqlite/0001-better-auth.sql) signed in by pikkuScenario via
+      // Scenario virtual users: synthetic users (user.virtualUser = true) signed in by pikkuScenario via
       // POST /api/auth/sign-in/virtual-user { email, secret }. Never signs in real users.
       //
       // ban(): the enforcement half of better-auth's admin() plugin — the
-      // banned/banReason/banExpires columns (see db/sqlite/0001-better-auth.sql) and the
+      // banned/banReason/banExpires columns and the
       // session hook that refuses a banned user a session. It makes no
       // authorization decision: who may ban is decided by the `admin:users:ban`
       // scope on the RPC. Listing, banning and "view as" are @pikku/addon-admin's

@@ -1,28 +1,30 @@
 import assert from 'node:assert'
-import { readFileSync } from 'node:fs'
-import { describe, test } from 'node:test'
+import { after, describe, test } from 'node:test'
+import { PGlite } from '@electric-sql/pglite'
 import { LocalSecretService, LocalVariablesService } from '@pikku/core/services'
-import { createBunSqliteKysely } from '@pikku/kysely-bun-sqlite'
-import { sql } from 'kysely'
+import { CamelCasePlugin, Kysely, PGliteDialect, sql } from 'kysely'
 import type { DB } from '#pikku/db/schema.gen.js'
 import { FirstAccountService } from '../../src/services/first-account-service.js'
 
 const CODE = 'a-code-of-enough-length'
 
-const migration = readFileSync(
-  new URL('../../../../db/sqlite/0011-first-account.sql', import.meta.url),
-  'utf8',
-)
+const pglite = new PGlite()
+const kysely = new Kysely<DB>({
+  dialect: new PGliteDialect({ pglite }),
+  plugins: [new CamelCasePlugin()],
+})
 
+after(() => kysely.destroy())
+
+// Only the columns the service reads; the real tables are `pikku db generate`'s.
 async function setup(env: Record<string, string>, isPikkuDev = false) {
-  const kysely = createBunSqliteKysely<DB>({ filename: ':memory:' })
-  await sql`create table "user" ("id" text primary key, "virtual_user" integer)`.execute(kysely)
-  await sql.raw(migration).execute(kysely)
-  const secrets = new LocalSecretService(new LocalVariablesService(env))
-  return {
+  await sql`drop table if exists "user", first_account_claim`.execute(kysely)
+  await sql`create table "user" ("id" text primary key, "virtual_user" boolean)`.execute(kysely)
+  await sql`create table first_account_claim ("id" integer primary key, "claimed_at" timestamptz not null default now())`.execute(
     kysely,
-    service: new FirstAccountService(kysely, secrets, isPikkuDev),
-  }
+  )
+  const secrets = new LocalSecretService(new LocalVariablesService(env))
+  return { service: new FirstAccountService(kysely, secrets, isPikkuDev) }
 }
 
 void describe('FirstAccountService', () => {
@@ -57,8 +59,8 @@ void describe('FirstAccountService', () => {
   })
 
   void test('a virtual user leaves setup open, a person closes it', async () => {
-    const { kysely, service } = await setup({ SETUP_CODE: CODE })
-    await sql`insert into "user" values ('robot', 1)`.execute(kysely)
+    const { service } = await setup({ SETUP_CODE: CODE })
+    await sql`insert into "user" values ('robot', true)`.execute(kysely)
     assert.equal(await service.state(), 'code')
     await sql`insert into "user" values ('person', null)`.execute(kysely)
     assert.equal(await service.state(), 'closed')

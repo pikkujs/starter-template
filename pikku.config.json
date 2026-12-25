@@ -20,7 +20,7 @@
   "schema": {
     "supportsImportAttributes": true
   },
-  "db": { "engine": "sqlite" },
+  "db": { "engine": "postgres" },
   "deploy": {
     "bundler": "esbuild"
   },

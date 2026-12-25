@@ -25,9 +25,24 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 page 404s silently), then `bun run emails:build` (nothing builds the emails on install, so a production install needs no dev tools), `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
 The dev server and a standalone build sign content URLs with the `PIKKU_CONTENT_SIGNING_KEY` secret and stop without it.
 Studio provides it. Running outside Studio, put your own random value in `.env` (`openssl rand -hex 32`) and keep it.
-Commit the `db/sqlite` files `db generate` writes. After code starts using a new
-service, run it again, since it only writes tables for the services the project reaches.
+In your own project, commit the `db/postgres` (or `db/sqlite`) files `db generate` writes. After code starts using a
+new service, run it again, since it only writes tables for the services the project reaches.
 Dev needs a restart after adding a function.
+
+## Database
+
+Postgres by default. In development it is embedded (`.pikku-runtime/dev-postgres`): nothing to install or start. A
+standalone build opens `DATABASE_URL`.
+
+To use SQLite instead, run `bun run db:use sqlite`, then `pikku all`, `pikku db generate` and `pikku db migrate`. No code
+changes: it asks the connection which engine it speaks (`databaseType`). Choose at the start. Once there are migrations
+the command wants `--start-over`, which deletes them and moves no data, so ask the person first if the app has any.
+
+Hard rules, enforced by `bun run db:check` (part of `bun run lint`, so CI fails on them):
+
+- Tables are declared in `db/tables.ts`, never created in a migration written by hand.
+- One engine: `db.engine` in `pikku.config.json` and the only engine folder under `db/` agree.
+- The starter template itself commits no migrations. A project made from it commits its own.
 
 ## Sign-in options
 
