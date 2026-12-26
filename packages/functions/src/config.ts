@@ -7,4 +7,7 @@ export const createConfig = pikkuConfig(async () => ({
   port: parseInt(process.env.API_PORT || '4003', 10),
   // oxlint-disable-next-line no-restricted-properties
   hostname: process.env.HOST || '0.0.0.0',
+  // Read by `pikku db` too. Without it, both use the development database Pikku keeps for the project.
+  // oxlint-disable-next-line no-restricted-properties
+  postgresUrl: process.env.DATABASE_URL,
 }))
