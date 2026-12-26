@@ -47,7 +47,8 @@ export const auth = pikkuBetterAuth(
     // policy decision an operator may want to change per stage.
     const SESSION_COOKIE_CACHE_MAX_AGE = await sessionCookieCacheMaxAge(variables, logger)
 
-    return betterAuth({
+    // Named before it is returned: returned directly, TypeScript 7.1 loses the types of the callbacks and plugin endpoints.
+    const instance = betterAuth({
       secret: BETTER_AUTH_SECRET,
       database: { db: kysely, type: databaseType(kysely) },
       emailAndPassword: {
@@ -155,5 +156,6 @@ export const auth = pikkuBetterAuth(
         pikkuBan(),
       ],
     })
+    return instance
   },
 )

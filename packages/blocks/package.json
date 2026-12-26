@@ -14,12 +14,12 @@
     "@pikku/react": "0.12.24",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "lucide-react": "^0.456.0",
-    "radix-ui": "^1.9.1",
-    "react": "^19.2.5"
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.10.0",
+    "react": "^19.3.1"
   },
   "devDependencies": {
     "@shadcn/lint": "^0.2.5",
-    "@types/react": "^19"
+    "@types/react": "^19.3.4"
   }
 }
