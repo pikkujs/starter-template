@@ -15,3 +15,7 @@ bun run lint                                        # @shadcn/lint + react/jsx-n
 UI is `packages/blocks/src/ui/*` (shadcn, `@project/blocks`, yours to edit) styled by tokens in `theme.css`. Colours the theme has no
 field for go in a stylesheet you add and import from `src/styles/globals.css`. Components with stories are visible in the studio Library view;
 bespoke app components stay in `apps/app/src/components`.
+
+## Licence
+
+This template is MIT, see [LICENSE](LICENSE). A project you make from it is yours: replace that file with the licence you want, or remove it to keep the project private. Keep the MIT text somewhere if you pass on the source of the parts that came from here.
