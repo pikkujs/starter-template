@@ -5,29 +5,17 @@ import { TypedSecretService } from '#pikku/secrets/pikku-secrets.gen.js'
 import { TypedVariablesService } from '#pikku/variables/pikku-variables.gen.js'
 import { resolveVirtualUserSignIn } from '@pikku/better-auth'
 import type { Kysely } from 'kysely'
-import { reloadingRender } from './lib/built-emails.js'
-import { GeneratedTemplateEmailService } from './lib/email-service.js'
 import { FirstAccountService } from './services/first-account-service.js'
 import { declareFlagsTo } from './lib/declared-flag-source.js'
 import type { DB } from '#pikku/db/schema.gen.js'
-
-// A runtime that only logs (`pikku dev`) re-reads the built emails when the watch build rewrote them, so an edit shows
-// on the next send without a restart. Anything else, a deployed stage included, renders the static import of the
-// built package.
-const emailRenderer = (injected: unknown) =>
-  injected instanceof LocalEmailService ? reloadingRender() : undefined
 
 export const createSingletonServices = pikkuServices(async (config, existingServices) => {
   const variables = new TypedVariablesService(existingServices.variables)
   const secrets = new TypedSecretService(existingServices.secrets)
   const { logger, schema, audit, featureFlags, virtualUserRunStore, virtualUserScheduleStore } =
     existingServices
-  // What a runtime injects is the transport: `pikku dev` passes one that only
-  // logs. This service renders the templates and hands it the result.
-  const emailService = new GeneratedTemplateEmailService({
-    delegate: existingServices?.emailService,
-    render: await emailRenderer(existingServices?.emailService),
-  })
+  // The runtime supplies what delivers email. `pikku dev` passes one that only logs.
+  const emailService = existingServices?.emailService ?? new LocalEmailService()
   // kysely is injected by the runtime, for the engine in pikku.config.json (`db.engine`).
   // The template never constructs its own dialect — dialects are cloud/runtime
   // concerns — so it must always be provided by the runtime.

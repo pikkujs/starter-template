@@ -22,7 +22,7 @@ Run these and fix every failure; they are the rules, there is no other rulebook.
 ## First run
 
 `bun install` (the `bunfig.toml` pins the hoisted linker; the isolated one installs two copies of vite and every
-page 404s silently), then `bun run emails:build` (nothing builds the emails on install, so a production install needs no dev tools), `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
+page 404s silently), then `pikku all`, `pikku db generate`, `pikku db migrate`, then `bun run dev`.
 The dev server and a standalone build sign content URLs with the `PIKKU_CONTENT_SIGNING_KEY` secret and stop without it.
 Studio provides it. Running outside Studio, put your own random value in `.env` (`openssl rand -hex 32`) and keep it.
 In your own project, commit the `db/postgres` (or `db/sqlite`) files `db generate` writes. After code starts using a
@@ -90,36 +90,13 @@ screen, at both addresses, and take no layout, colour or wording from it. The th
 app's own. The sign-in screens are plain and share `AuthLayout`, so restyling that one file restyles them all. An app without
 accounts can delete them.
 
-The app's name is `app__name` in `apps/app/messages/en.json`, the titles in `apps/app/src/app-meta.ts` and `appName` in
-`packages/emails/src/brand.ts`.
+The app's name is `app__name` in `apps/app/messages/en.json` and the titles in `apps/app/src/app-meta.ts`.
 
 ## Emails
 
-Emails are React components in `packages/emails/src`, using the components `@pikku/react-email` re-exports from `react-email`, and ordinary `className`. Colours and
-fonts come from `packages/theme/theme.css`; the build turns classes into inline styles, so a class must be a literal
-string or a choice between two (no `cn()`, no `hover:` or `md:`). A component of your own that is given a `className`
-must accept `style` and pass it on.
-
-- `magic-link` and `reset-password` are sent by `src/auth.ts`. `invitation` (send it from Better Auth's
-  `organization()` `sendInvitationEmail`), `welcome` (from `databaseHooks.user.create.after`) and `receipt` (after a
-  successful charge, `amount` preformatted) are ready to send and nothing sends them yet. Delete the ones the app has
-  no use for, with their messages.
-- A new email is a name and its data in `src/types.ts`, a component with its `subject`, an entry in `src/index.ts`
-  and made-up data in `src/samples.ts`, which is what it is previewed with.
-  `emailService.send` only accepts those names, with that data.
-- Wording lives in `packages/emails/messages/<locale>.json` and is called with the locale: `m.key({}, { locale })`.
-  Never call `setLocale`. A new language also goes in `project.inlang/settings.json` and `EmailLocale`.
-- The app's name in emails is `src/brand.ts`.
-- `services.ts` wraps whatever `emailService` the runtime passes in: that one only delivers. `pikku dev` passes one that
-  logs and sends nothing.
-- The app always renders the built `packages/emails/dist/index.js`, in dev too, so what is sent is what ships.
-  `bun run dev` is `pikku dev`, which builds the emails and builds them again when a component, a message file or the theme
-  changes. When the runtime's `emailService` is the logging one,
-  `src/lib/built-emails.ts` imports the built file again when it changed, so an edit shows on the next send, without a
-  restart. After a change, `bun run emails:build` makes sure the build is current. `bun run emails:build`, `tsc` and
-  `build` build it too. The build inlines `@pikku/react-email` and its `react-email` components into `dist`, so only
-  `react` and `react-dom` are installed in production, and a deployed app keeps the plain static import: never import
-  `node:fs` in the email service.
+The starter has no designed emails. `src/auth.ts` sends two short plain-text ones, the password reset and the sign-in
+link, which is also the invitation. Change their wording there. `emailService.send` takes a `subject` with `text` or
+`html`. The runtime supplies what delivers it, and `pikku dev` passes one that logs and sends nothing.
 
 ## Routing
 

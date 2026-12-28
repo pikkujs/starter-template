@@ -17,7 +17,6 @@
     "@pikku/kysely-postgres": "0.12.37",
     "@pikku/kysely-sqlite": "0.12.22",
     "@pikku/schema-cfworker": "0.12.12",
-    "@project/emails": "workspace:*",
     "@standard-schema/spec": "^1.1.0",
     "better-auth": "^1.7.32",
     "kysely": "^0.29.10",

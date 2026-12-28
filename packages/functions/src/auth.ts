@@ -66,10 +66,8 @@ export const auth = pikkuBetterAuth(
         sendResetPassword: async ({ user, url }) => {
           await emailService.send({
             to: user.email,
-            template: {
-              name: 'reset-password',
-              data: { email: user.email, resetUrl: url },
-            },
+            subject: 'Reset your password',
+            text: `Choose a new password for ${user.email}:\n\n${url}\n\nThis link expires in 1 hour. If you did not ask for a reset, you can safely ignore this email.`,
           })
         },
       },
@@ -137,10 +135,8 @@ export const auth = pikkuBetterAuth(
           sendMagicLink: async ({ email, url }) => {
             await emailService.send({
               to: email,
-              template: {
-                name: 'magic-link',
-                data: { email, signInUrl: url },
-              },
+              subject: 'Your sign-in link',
+              text: `Use this link to sign in as ${email}. No password needed:\n\n${url}\n\nThis link expires in 7 days and can only be used once. If you were not expecting it, you can safely ignore this email.`,
             })
           },
         }),
