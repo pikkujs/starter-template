@@ -10,16 +10,14 @@
     "!apps/_app_template_"
   ],
   "scripts": {
-    "postinstall": "bun run emails:build",
-    "emails:build": "bun run --filter @project/emails build",
-    "prebuild": "bun run emails:build && bunx --bun pikku all",
+    "prebuild": "bunx --bun pikku all",
     "build": "bun run --filter '*' --if-present build",
     "build:standalone": "bunx --bun pikku deploy apply -p standalone --runtime bun --platformServices ./platform/standalone.ts",
     "dev": "bunx --bun pikku dev",
     "theme": "bun packages/theme/build.ts && bun fmt packages/theme",
     "db:use": "bun scripts/database.ts use",
     "db:check": "bun scripts/database.ts check",
-    "tsc": "bun run emails:build && bun run --filter '*' tsc",
+    "tsc": "bun run --filter '*' tsc",
     "test": "bunx --bun pikku scenario run ci --spawn --flows sessionHealthScenario",
     "lint": "bun run db:check && bun lint apps packages",
     "format": "bun fmt apps packages",
@@ -45,8 +43,5 @@
     "oxlint-tsgolint": "^7.0.2006",
     "typescript": "^7.1.2"
   },
-  "packageManager": "bun@1.5.0",
-  "overrides": {
-    "domutils": "^4.1.2"
-  }
+  "packageManager": "bun@1.5.0"
 }
