@@ -251,5 +251,5 @@
       }
     }
   ],
-  "jsPlugins": ["@pikku/cli/oxlint"]
+  "jsPlugins": ["@pikku/cli/lint"]
 }
