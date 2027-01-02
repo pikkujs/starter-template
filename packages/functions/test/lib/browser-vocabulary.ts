@@ -65,7 +65,7 @@ export const selectorFor = ({ testId, within, containing }: Control) => ({
  * slightly differently from the scenario, and a control the plugin left unstamped because
  * it has neither a message key nor a `name` — and the second is invisible without this.
  */
-export async function addressesOnScreen(virtualUser: VirtualUserSession): Promise<string> {
+export const addressesOnScreen = async (virtualUser: VirtualUserSession): Promise<string> => {
   try {
     const ids: string[] = await virtualUser.page.evaluate(() =>
       Array.from(document.querySelectorAll('[data-testid]'))
@@ -87,7 +87,7 @@ export const underlying = (error: unknown) =>
   error instanceof Error ? error.message.split('\n')[0] : String(error)
 
 /** Where the browser currently rests, or the fallback when it never navigated. */
-export function currentPath(virtualUser: VirtualUserSession, fallback = ''): string {
+export const currentPath = (virtualUser: VirtualUserSession, fallback = ''): string => {
   try {
     return new URL(virtualUser.page.url()).pathname
   } catch {
@@ -106,10 +106,10 @@ export const HYDRATED_SELECTOR = 'html[data-app-hydrated="true"]'
  * scenario fails as "the submit did nothing". The app publishes the attribute from
  * `apps/app/src/routes/__root.tsx` once the router is idle; its absence is fatal on purpose.
  */
-export async function readyToBeUsed(
+export const readyToBeUsed = async (
   virtualUser: VirtualUserSession,
   timeout = 10_000,
-): Promise<void> {
+): Promise<void> => {
   try {
     await virtualUser.page.waitForSelector(HYDRATED_SELECTOR, {
       state: 'attached',

@@ -39,8 +39,6 @@
     "@pikku/code-edit": "0.12.20",
     "@pikku/deploy-standalone": "0.12.42",
     "@types/node": "^26.6.12",
-    "oxlint": "^1.92.0",
-    "oxlint-tsgolint": "^7.0.2006",
     "typescript": "^7.1.2"
   },
   "packageManager": "bun@1.5.0"

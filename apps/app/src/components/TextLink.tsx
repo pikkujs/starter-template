@@ -2,7 +2,7 @@ import type { I18nString } from '@pikku/react'
 import { Link } from '@tanstack/react-router'
 import type { FileRouteTypes } from '@/routeTree.gen'
 
-export function TextLink({ to, children }: { to: FileRouteTypes['to']; children: I18nString }) {
+export const TextLink = ({ to, children }: { to: FileRouteTypes['to']; children: I18nString }) => {
   return (
     <Link
       to={to}

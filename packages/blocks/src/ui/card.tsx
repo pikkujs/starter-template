@@ -20,15 +20,15 @@ const cardVariants = cva(
   },
 )
 
-function Card({
+const Card = ({
   className,
   variant,
   ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof cardVariants>) {
+}: React.ComponentProps<'div'> & VariantProps<typeof cardVariants>) => {
   return <div data-slot="card" className={cn(cardVariants({ variant, className }))} {...props} />
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
+const CardHeader = ({ className, ...props }: React.ComponentProps<'div'>) => {
   return (
     <div
       data-slot="card-header"
@@ -54,17 +54,17 @@ const cardTitleVariants = cva('leading-none font-semibold', {
   },
 })
 
-function CardTitle({
+const CardTitle = ({
   className,
   size,
   ...props
-}: WithText<React.ComponentProps<'div'> & VariantProps<typeof cardTitleVariants>>) {
+}: WithText<React.ComponentProps<'div'> & VariantProps<typeof cardTitleVariants>>) => {
   return (
     <div data-slot="card-title" className={cn(cardTitleVariants({ size, className }))} {...props} />
   )
 }
 
-function CardDescription({ className, ...props }: WithText<React.ComponentProps<'div'>>) {
+const CardDescription = ({ className, ...props }: WithText<React.ComponentProps<'div'>>) => {
   return (
     <div
       data-slot="card-description"
@@ -92,12 +92,12 @@ const cardContentVariants = cva('px-6', {
   },
 })
 
-function CardContent({
+const CardContent = ({
   className,
   layout,
   tone,
   ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof cardContentVariants>) {
+}: React.ComponentProps<'div'> & VariantProps<typeof cardContentVariants>) => {
   return (
     <div
       data-slot="card-content"
@@ -107,7 +107,7 @@ function CardContent({
   )
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<'div'>) {
+const CardFooter = ({ className, ...props }: React.ComponentProps<'div'>) => {
   return (
     <div data-slot="card-footer" className={cn('flex items-center px-6', className)} {...props} />
   )

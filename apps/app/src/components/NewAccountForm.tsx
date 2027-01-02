@@ -9,7 +9,7 @@ import { FormMessage } from './FormMessage'
 export type NewAccount = { name: string; email: string; password: string; setupCode?: string }
 
 /** Name, email and password, for the first account and for open sign-up. `children` adds fields. */
-export function NewAccountForm({
+export const NewAccountForm = ({
   busy,
   error,
   onCreate,
@@ -19,7 +19,7 @@ export function NewAccountForm({
   error: I18nString | null
   onCreate: (account: NewAccount) => void
   children?: ReactNode
-}) {
+}) => {
   return (
     <form
       className="flex flex-col gap-5"

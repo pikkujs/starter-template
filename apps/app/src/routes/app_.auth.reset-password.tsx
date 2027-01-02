@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage'
 
+const ResetPassword = () => <ResetPasswordPage {...Route.useSearch()} />
+
 export const Route = createFileRoute('/app_/auth/reset-password')({
   validateSearch: ({
     token,
@@ -9,5 +11,5 @@ export const Route = createFileRoute('/app_/auth/reset-password')({
     ...(typeof token === 'string' ? { token } : {}),
     ...(typeof error === 'string' ? { error } : {}),
   }),
-  component: () => <ResetPasswordPage {...Route.useSearch()} />,
+  component: ResetPassword,
 })

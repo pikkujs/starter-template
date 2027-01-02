@@ -5,7 +5,7 @@ import { useLocale } from '@/i18n/messages'
 type AuthLayoutProps = { title: I18nString; description?: I18nString; children?: ReactNode }
 
 /** What every signed-out screen sits in. Plain on purpose: restyle it here once the app has a look. */
-export function AuthLayout({ title, description, children }: AuthLayoutProps) {
+export const AuthLayout = ({ title, description, children }: AuthLayoutProps) => {
   useLocale()
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-sm flex-col justify-center gap-6 p-6">

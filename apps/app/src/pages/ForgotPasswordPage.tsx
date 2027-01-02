@@ -8,7 +8,7 @@ import { TextLink } from '@/components/TextLink'
 import { onFormSubmit } from '@/lib/form'
 import { requestPasswordReset } from '@/pikku/auth.gen'
 
-export function ForgotPasswordPage() {
+export const ForgotPasswordPage = () => {
   useLocale()
   const request = useMutation({ mutationFn: requestPasswordReset })
   const back = <TextLink to="/app/auth/login">{m.auth__forgot__footer_action()}</TextLink>

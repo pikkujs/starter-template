@@ -52,10 +52,10 @@ defineVariable({
  * was configured. A bad value is logged rather than swallowed: silently falling
  * back would hide exactly the kind of misconfiguration that signs everybody out.
  */
-export async function sessionCookieCacheMaxAge(
+export const sessionCookieCacheMaxAge = async (
   variables: SingletonServices['variables'],
   logger?: SingletonServices['logger'],
-): Promise<number> {
+): Promise<number> => {
   const configured = await variables.get('SESSION_COOKIE_CACHE_MAX_AGE')
   if (configured === undefined) {
     return DEFAULT_SESSION_COOKIE_CACHE_MAX_AGE

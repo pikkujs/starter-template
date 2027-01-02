@@ -11,7 +11,7 @@ import { allowedOrigins } from '../lib/cors-origins.js'
  * Returns null for anything unparseable, including the literal `"null"` origin
  * a sandboxed iframe or a `file://` page sends.
  */
-export function toOrigin(value: string | null | undefined): string | null {
+export const toOrigin = (value: string | null | undefined): string | null => {
   if (!value) return null
   try {
     const url = new URL(value)
@@ -34,11 +34,11 @@ export function toOrigin(value: string | null | undefined): string | null {
  * Exported for direct unit testing — it is pure string comparison and should
  * not need a deployed stage to be covered.
  */
-export function isAllowedAnalyticsOrigin(
+export const isAllowedAnalyticsOrigin = (
   requestOrigin: string | null,
   hostOrigin: string | null,
   configuredOrigins: string[],
-): boolean {
+): boolean => {
   if (!requestOrigin) return false
   if (hostOrigin && requestOrigin === hostOrigin) return true
   return configuredOrigins.some((allowed) => toOrigin(allowed) === requestOrigin)

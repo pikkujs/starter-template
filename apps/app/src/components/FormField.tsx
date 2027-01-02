@@ -11,7 +11,7 @@ type FormFieldProps = Omit<ComponentProps<typeof Input>, 'id' | 'name'> & {
   aside?: ReactNode
 }
 
-export function FormField({ name, label, hint, aside, ...input }: FormFieldProps) {
+export const FormField = ({ name, label, hint, aside, ...input }: FormFieldProps) => {
   const hintId = hint ? `${name}-hint` : undefined
   return (
     <div className="flex flex-col gap-2">
