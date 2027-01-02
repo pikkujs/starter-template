@@ -10,7 +10,7 @@ import logo from './home-logo.svg'
  * PLACEHOLDER, shown until the app has a screen of its own. It is not a design to follow: delete all of it, with
  * `home-greetings.json` and `home-logo.svg`, and take no layout, colour or wording from it.
  */
-export function HomePage({ signedIn = false }: { signedIn?: boolean }) {
+export const HomePage = ({ signedIn = false }: { signedIn?: boolean }) => {
   useLocale()
   return (
     <main className="flex min-h-svh flex-col items-center justify-center gap-8 p-6 text-center">

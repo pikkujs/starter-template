@@ -10,7 +10,7 @@ import { onFormSubmit } from '@/lib/form'
 import { RESET_TOKEN_INVALID, resetPassword } from '@/pikku/auth.gen'
 
 /** Where the link in the reset email lands, with `?token=`, or `?error=` when the link is no longer good. */
-export function ResetPasswordPage({ token, error }: { token?: string; error?: string }) {
+export const ResetPasswordPage = ({ token, error }: { token?: string; error?: string }) => {
   useLocale()
   const [mismatch, setMismatch] = useState(false)
   const reset = useMutation({

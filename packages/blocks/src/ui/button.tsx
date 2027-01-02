@@ -40,7 +40,7 @@ const buttonVariants = cva(
   },
 )
 
-function Button({
+const Button = ({
   className,
   variant,
   size,
@@ -52,7 +52,7 @@ function Button({
     VariantProps<typeof buttonVariants> & {
       asChild?: boolean
     }
->) {
+>) => {
   const Comp = asChild ? Slot.Root : 'button'
   return (
     <Comp

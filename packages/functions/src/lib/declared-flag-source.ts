@@ -18,7 +18,7 @@ import { declaredFeatureFlags } from '#pikku/scopes/pikku-flags-manifest.gen.js'
  * take declarations — a provider like PostHog, whose own UI owns them — simply
  * does not have the method, and is left alone.
  */
-export function declareFlagsTo(source: FeatureFlagSource): void {
+export const declareFlagsTo = (source: FeatureFlagSource): void => {
   const takesDeclarations = source as Partial<{
     setDeclared(declared: DeclaredFlag[]): void
   }>

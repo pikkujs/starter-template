@@ -15,7 +15,7 @@ const failure = (error: Error | null) => {
   return m.auth__setup__error()
 }
 
-export function SetupPage({ options }: { options: SignInOptions }) {
+export const SetupPage = ({ options }: { options: SignInOptions }) => {
   useLocale()
   const navigate = useNavigate()
   const create = useMutation({

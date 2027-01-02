@@ -3,10 +3,10 @@ import { Label as LabelPrimitive } from 'radix-ui'
 import { cn } from '../lib/utils'
 import type { WithText } from '../lib/i18n-props'
 
-function Label({
+const Label = ({
   className,
   ...props
-}: WithText<React.ComponentProps<typeof LabelPrimitive.Root>>) {
+}: WithText<React.ComponentProps<typeof LabelPrimitive.Root>>) => {
   return (
     <LabelPrimitive.Root
       data-slot="label"

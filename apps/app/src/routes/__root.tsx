@@ -53,6 +53,7 @@ const schemeScript = `try{var s=localStorage.getItem('${COLOR_SCHEME_KEY}');if(s
 function RootDocument({ children }: { children: ReactNode }) {
   const [locale, setLocaleRaw] = useState<string>(defaultLocale)
   const [queryClient] = useState(() => new QueryClient())
+
   const [pikku] = useState(() => ({
     ...createPikku(PikkuFetch, PikkuRPC, { serverUrl: apiUrl(), credentials: 'include' }),
     // Not made by createPikku: without these two, useAnalytics and useFlag throw.
@@ -68,6 +69,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     const publish = () => {
       if (!router.state.isLoading) root.setAttribute('data-app-hydrated', 'true')
     }
+
     const clear = () => root.removeAttribute('data-app-hydrated')
     publish()
     const offStart = router.subscribe('onBeforeNavigate', clear)

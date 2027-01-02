@@ -18,12 +18,12 @@ const inputVariants = cva(
   },
 )
 
-function Input({
+const Input = ({
   className,
   type,
   layout,
   ...props
-}: WithLabels<React.ComponentProps<'input'> & VariantProps<typeof inputVariants>>) {
+}: WithLabels<React.ComponentProps<'input'> & VariantProps<typeof inputVariants>>) => {
   return (
     <input
       type={type}

@@ -20,7 +20,7 @@ export const getSession = pikkuFunc({
     const user = await kysely
       .selectFrom('user')
       .select(['id', 'email', 'name'])
-      .where('id', '=', session!.userId)
+      .where('id', '=', session.userId)
       .executeTakeFirstOrThrow()
 
     return {

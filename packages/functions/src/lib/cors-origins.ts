@@ -41,7 +41,9 @@ defineVariable({
  * Shared with the analytics origin lock so the server-side check enforces
  * exactly the list CORS advertises; two lists would drift and disagree.
  */
-export async function allowedOrigins(variables: SingletonServices['variables']): Promise<string[]> {
+export const allowedOrigins = async (
+  variables: SingletonServices['variables'],
+): Promise<string[]> => {
   const configured = await variables.get('CORS_ORIGINS')
   if (configured) {
     return configured

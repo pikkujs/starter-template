@@ -7,7 +7,7 @@ import { TextLink } from '@/components/TextLink'
 import { EMAIL_IN_USE, registerWithPassword } from '@/pikku/auth.gen'
 
 /** Reachable only while `src/auth.ts` lets anyone sign up. */
-export function SignUpPage() {
+export const SignUpPage = () => {
   useLocale()
   const navigate = useNavigate()
   const register = useMutation({
